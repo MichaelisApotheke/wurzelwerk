@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Wurzelwerk">
+<title>Wurzelwerk – Mathe 9</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f3fa0">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<style>
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:400;font-style:normal;font-display:swap;src:url(atkinson-400.woff2) format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:700;font-style:normal;font-display:swap;src:url(atkinson-700.woff2) format("woff2")}
+@font-face{font-family:"Noto Serif";font-weight:400;font-style:normal;font-display:swap;src:url(notoserif-400.woff2) format("woff2")}
+@font-face{font-family:"Noto Serif";font-weight:600;font-style:normal;font-display:swap;src:url(notoserif-600.woff2) format("woff2")}
+.swbar{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:40;display:flex;gap:14px;align-items:center;flex-wrap:wrap;
+ background:#16213d;color:#fff;padding:12px 14px 12px 18px;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:calc(100vw - 24px);font-weight:700}
+.swbar button{min-height:46px;padding:6px 16px;border-radius:12px;border:0;background:#f0b400;color:#16213d;font-weight:700;font-size:16px}
+</style>
+<style>
+/* VOICE: ruhig und ermutigend, wie ein gut geführtes Rechenheft
+   IDEA: kariertes Schulheft – Aufgabe auf Karopapier, Füllerblau, grüner Korrekturstift
+   PICTURE: die Aufgabe selbst groß gesetzt, daneben die karierte Nebenrechnungsfläche
+   COLOUR and TYPE: Papierweiß, Füllerblau, Grün für richtig, Rot nur an Fehlerstellen; Atkinson Hyperlegible, Mathe in Noto Serif
+   LAYOUT: Querformat zwei Spalten (Aufgabe | Nebenrechnung), Hochformat gestapelt */
+:root{color-scheme:light;
+--bg:#eef2f9;--paper:#fff;--ink:#16213d;--muted:#56617b;--blue:#1f3fa0;--blue-2:#2d55c8;--blue-soft:#e4ebfa;
+--grid:#d3ddf0;--line:#b9c5df;--ok:#16794a;--ok-soft:#e1f3e8;--bad:#b3222e;--bad-soft:#fbe6e7;--warn-soft:#fff3d4;--warn:#7a5800;--pen:#1b2f86;--padbg:#fffdf8;
+--gold:#f0b400;--gold-soft:#fff6d6;--gold-ink:#7a5600;--gold-shadow:#c98f00}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;
+--bg:#0d1426;--paper:#151f39;--ink:#e8edf8;--muted:#a6b1cb;--blue:#9db8ff;--blue-2:#7d9cf0;--blue-soft:#1f2c51;
+--grid:#26355c;--line:#3a4a75;--ok:#62d49c;--ok-soft:#123426;--bad:#ff8d95;--bad-soft:#3b1c25;--warn-soft:#3a3016;--warn:#ffd77a;--pen:#d6e3ff;--padbg:#121b33;
+--gold:#ffc929;--gold-soft:#3a3214;--gold-ink:#ffd970;--gold-shadow:#9c7300}}
+:root[data-theme=dark]{color-scheme:dark;
+--bg:#0d1426;--paper:#151f39;--ink:#e8edf8;--muted:#a6b1cb;--blue:#9db8ff;--blue-2:#7d9cf0;--blue-soft:#1f2c51;
+--grid:#26355c;--line:#3a4a75;--ok:#62d49c;--ok-soft:#123426;--bad:#ff8d95;--bad-soft:#3b1c25;--warn-soft:#3a3016;--warn:#ffd77a;--pen:#d6e3ff;--padbg:#121b33;
+--gold:#ffc929;--gold-soft:#3a3214;--gold-ink:#ffd970;--gold-shadow:#9c7300}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,-apple-system,sans-serif;overflow-x:clip;
+ padding-bottom:env(safe-area-inset-bottom)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue-2);outline-offset:2px}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;padding:10px max(4vw,14px);background:var(--blue);color:#fff}
+:root[data-theme=dark] .top{color:#0d1426}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .top{color:#0d1426}}
+.brand{font-weight:700;font-size:20px;letter-spacing:.01em;text-decoration:none;color:inherit;display:flex;align-items:center;gap:10px;min-height:44px}
+.brand svg{flex:none}
+.goalmini{margin-left:auto;display:flex;align-items:center;gap:8px;font-weight:700;white-space:nowrap}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(16px,3vw,32px) max(4vw,14px) 48px}
+.banner{margin:0 0 16px;padding:12px 16px;border-radius:12px;background:var(--warn-soft);color:var(--warn);font-weight:700}
+h1{font-size:clamp(30px,4vw,42px);line-height:1.08;margin:0 0 6px;text-wrap:balance}
+h2{font-size:20px;margin:0 0 10px;line-height:1.2}
+h2 small{font-weight:400;color:var(--muted);font-size:15px;margin-left:6px}
+.muted{color:var(--muted)}
+/* Startseite */
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center;margin-bottom:24px}
+.goalcard{background:var(--paper);border-radius:20px;padding:20px;display:flex;gap:20px;align-items:center;box-shadow:0 1px 0 var(--line)}
+.goalcard .ringtxt{font-size:15px;color:var(--muted)}
+.goalcard b{font-size:24px;display:block;color:var(--ink)}
+.howto{margin:12px 0 0;padding-left:1.3em;color:var(--muted)}
+.howto li{margin:2px 0}
+.topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.tcard{position:relative;background:var(--paper);border:0;border-radius:18px;padding:18px 18px 16px;text-align:left;min-height:150px;display:flex;flex-direction:column;gap:6px;
+ background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;background-position:-1px -1px;box-shadow:0 1px 0 var(--line)}
+.tcard .tn{font-size:20px;font-weight:700;line-height:1.2;background:var(--paper);align-self:flex-start;padding:0 4px;margin-left:-4px}
+.tcard .ex{font-family:"Noto Serif",Georgia,serif;font-size:21px;color:var(--blue);background:var(--paper);align-self:flex-start;padding:0 4px;margin-left:-4px}
+.tcard .meta{margin-top:auto;background:var(--paper);border-radius:10px;padding:8px 10px;font-size:15px}
+.pips{display:flex;gap:6px;margin-bottom:4px}
+.pip{height:8px;flex:1;border-radius:4px;background:var(--grid)}
+.pip.on{background:var(--blue)}
+.pip.cur{background:linear-gradient(90deg,var(--blue) var(--p),var(--grid) var(--p))}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:18px 0}
+.btn{min-height:52px;padding:10px 20px;border-radius:14px;border:2px solid var(--blue);background:var(--paper);color:var(--blue);font-weight:700;font-size:17px}
+.btn.primary{background:var(--blue);color:var(--paper)}
+.btn[disabled]{opacity:.45;cursor:default}
+.resume{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--blue-soft);border-radius:16px;padding:14px 18px;margin-bottom:18px}
+.legal{font-size:14px;color:var(--muted);margin-top:28px}
+/* Aufgabe */
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-bottom:14px}
+.back{font-weight:700;color:var(--blue);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.tag{font-size:14px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--blue-soft);color:var(--blue);white-space:nowrap}
+.tag.rev{background:var(--warn-soft);color:var(--warn)}
+.taskgrid{display:grid;gap:18px}
+@media (min-width:1000px){.taskgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.scratch{position:sticky;top:76px}}
+.sheet,.answer,.scratch,.fb,.hintbox{background:var(--paper);border-radius:18px;padding:18px clamp(14px,2.4vw,24px)}
+.sheet{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;background-position:-1px -1px}
+.lead{margin:0 0 10px;font-weight:700;background:var(--paper);display:inline-block;padding:2px 6px;margin-left:-6px;border-radius:6px}
+.task{font-family:"Noto Serif",Georgia,serif;font-size:clamp(28px,4vw,38px);line-height:1.6;padding:6px 0;overflow-wrap:anywhere}
+.task .pad{background:var(--paper);padding:2px 10px;border-radius:8px;display:inline-block}
+.note{margin:10px 0 0;font-size:15px;background:var(--paper);display:inline-block;padding:4px 8px;border-radius:8px;color:var(--muted)}
+.m{font-family:"Noto Serif",Georgia,serif;white-space:nowrap}
+.rad{display:inline-flex;align-items:flex-start;white-space:nowrap}
+.rs{font-size:1.05em;line-height:1;padding-top:.08em}
+.rr{border-top:.09em solid currentColor;padding:.04em .12em 0 .08em;margin-left:-.04em;line-height:1.15}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.86em;line-height:1.15;margin:0 .08em}
+.fr>span:first-child{border-bottom:.07em solid currentColor;padding:0 .18em}
+.ov{text-decoration:overline;text-decoration-thickness:.07em}
+sup{font-size:.62em;line-height:0}
+.lines{display:flex;flex-direction:column;gap:14px}
+.line{font-family:"Noto Serif",Georgia,serif;font-size:26px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+.line[hidden]{display:none}
+.fld{display:inline-flex;flex-direction:column;align-items:center;gap:2px;vertical-align:middle;font-family:"Atkinson Hyperlegible",system-ui,sans-serif}
+.fld .fl{font-size:13px;color:var(--muted);line-height:1.2;text-align:center;max-width:11em}
+.fld input{width:5.4em;min-height:54px;font-size:24px;font-weight:700;text-align:center;border:2px solid var(--line);border-radius:12px;background:var(--padbg);padding:6px 8px}
+.fld.w input{width:7em}
+.fld input:focus{border-color:var(--blue-2)}
+.fld .rec{font-size:13px;color:var(--muted);min-height:1.2em;line-height:1.2}
+.fld.ok input{border-color:var(--ok);background:var(--ok-soft)}
+.fld.bad input{border-color:var(--bad);background:var(--bad-soft)}
+.fld.miss input{border-color:var(--warn);border-style:dashed}
+.rbox{display:flex;align-items:stretch}
+.rsym{font-family:"Noto Serif",Georgia,serif;font-size:34px;line-height:1;display:flex;align-items:flex-end;padding-bottom:4px;margin-right:-2px}
+.radin input{border-top:3px solid var(--ink);border-top-left-radius:2px}
+.radin.ok input{border-top-color:var(--ok)}.radin.bad input{border-top-color:var(--bad)}
+.choice{display:flex;flex-direction:column;gap:8px;width:100%;font-family:"Atkinson Hyperlegible",system-ui,sans-serif}
+.choice .q{font-size:16px;font-weight:700}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt{min-height:52px;min-width:64px;padding:8px 16px;border-radius:14px;border:2px solid var(--line);background:var(--padbg);font-size:18px;text-align:left;display:flex;flex-direction:column;justify-content:center}
+.opt .oh{font-family:"Noto Serif",Georgia,serif;font-size:22px;line-height:1.2}
+.opt .os{font-size:13px;color:var(--muted)}
+.opt[aria-pressed=true]{border-color:var(--blue-2);background:var(--blue-soft);box-shadow:inset 0 0 0 2px var(--blue-2)}
+.opts.long .opt{width:100%;font-size:16px}.opts.long .oh{font-family:inherit;font-size:17px;line-height:1.35}
+.choice.ok .opt[aria-pressed=true]{border-color:var(--ok);background:var(--ok-soft);box-shadow:none}
+.choice.bad .opt[aria-pressed=true]{border-color:var(--bad);background:var(--bad-soft);box-shadow:none}
+.choice.miss .opts{outline:2px dashed var(--warn);outline-offset:4px;border-radius:12px}
+.inhelp{font-size:14px;color:var(--muted);margin:14px 0 0}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+.actions .btn{flex:1 1 140px}
+.notice{margin-top:12px;padding:10px 14px;border-radius:12px;background:var(--warn-soft);color:var(--warn);font-weight:700}
+.notice:empty{display:none}
+.hintbox{border-left:6px solid var(--warn)}
+.fb h3{margin:0 0 8px;font-size:22px}
+.fb.right{border-left:6px solid var(--ok)}.fb.right h3{color:var(--ok)}
+.fb.wrong{border-left:6px solid var(--bad)}.fb.wrong h3{color:var(--bad)}
+.fb.hinted{border-left:6px solid var(--warn)}
+.fb p{margin:6px 0}
+.sol{margin:12px 0 0;padding:12px 16px 12px 2.2em;border-radius:12px;background:var(--blue-soft)}
+.sol li{margin:4px 0}
+.sol .m,.fb .m{font-size:1.12em}
+.evt{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--ok-soft);color:var(--ok);font-weight:700}
+.scratch h2{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px}
+.padbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.padbar .btn{min-height:46px;padding:6px 14px;font-size:16px}
+.padbar .hint{font-size:13px;color:var(--muted);flex:1 1 200px}
+.padwrap{position:relative;border-radius:12px;overflow:hidden;border:2px solid var(--line);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#pad{display:block;width:100%;touch-action:none;background:var(--padbg)}
+.done{background:var(--paper);border-radius:18px;padding:24px}
+.topnav{margin-left:auto;display:flex;gap:6px;align-items:center}
+.navlink{color:inherit;text-decoration:none;font-weight:700;min-height:44px;padding:6px 12px;border-radius:12px;display:inline-flex;align-items:center;gap:6px}
+.navlink.on,.navlink:hover{background:rgba(255,255,255,.16)}
+.starnav .star{color:var(--gold)}
+.goalmini{margin-left:6px}
+.star{flex:none;vertical-align:-.2em}
+.evt.stars{background:var(--gold-soft);color:var(--gold-ink);display:flex;align-items:center;gap:8px}
+.evt.stars .star{color:var(--gold)}
+.update{display:flex;gap:16px;justify-content:space-between;align-items:center;flex-wrap:wrap;background:var(--ok-soft);border-left:6px solid var(--ok);border-radius:14px;padding:14px 18px;margin-bottom:18px}
+.update ul{margin:6px 0 0;padding-left:1.2em}
+.subjects{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.subj{min-height:44px;padding:6px 18px;border-radius:999px;border:2px solid var(--blue);background:var(--paper);color:var(--blue);font-weight:700}
+.subj[aria-selected=true]{background:var(--blue);color:var(--paper)}
+.subnote{font-size:14px}
+.panel{background:var(--paper);border-radius:18px;padding:18px clamp(14px,2.4vw,24px);margin-bottom:18px}
+.panel.narrow{max-width:560px}
+.panel h3{margin:18px 0 8px;font-size:18px}
+.small{font-size:14px}
+.starhero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center;margin-bottom:22px}
+.bigstar{position:relative;width:150px;height:150px;display:grid;place-items:center;color:var(--gold)}
+.bigstar .star{width:150px;height:150px;filter:drop-shadow(0 6px 0 var(--gold-shadow))}
+.bigstar span{position:absolute;font-size:34px;font-weight:700;color:var(--gold-ink);top:52%;transform:translateY(-50%)}
+.lead2{font-size:18px;margin:4px 0 10px}
+.earn{margin:0;padding-left:1.2em;color:var(--muted)}
+.goals{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.goal{border:2px solid var(--line);border-radius:14px;padding:12px 14px}
+.gtop,.gfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.gcost{display:inline-flex;align-items:center;gap:4px;font-weight:700;color:var(--gold-ink);white-space:nowrap}.gcost .star{color:var(--gold)}
+.bar{height:12px;border-radius:6px;background:var(--grid);margin:10px 0;overflow:hidden}.bar span{display:block;height:100%;background:var(--gold);border-radius:6px}
+.badges{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.badge{border:2px dashed var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:2px;color:var(--muted);font-size:14px}
+.badge b{font-size:16px}
+.badge .bico{color:var(--line)}
+.badge.got{border:2px solid var(--gold);background:var(--gold-soft);color:var(--ink)}.badge.got .bico{color:var(--gold)}
+.bdate{font-size:13px;color:var(--gold-ink)}
+.log{list-style:none;margin:0;padding:0}.log li{display:grid;grid-template-columns:minmax(0,1fr) auto 70px;gap:10px;padding:8px 0;border-bottom:1px solid var(--grid)}
+.log b{color:var(--ok);text-align:right}.log b.neg{color:var(--bad)}.log .muted{text-align:right;white-space:nowrap}
+.phead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.form{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.form label,.pinlab{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:15px;flex:1 1 180px}
+.form input,.pinlab input,textarea{font-size:18px;min-height:50px;border:2px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--padbg);color:var(--ink);font-weight:400}
+textarea{width:100%;min-height:110px;font-size:14px;font-family:ui-monospace,Menlo,monospace;margin-top:8px}
+.check{display:flex;gap:10px;align-items:center;min-height:44px}.check input{width:24px;height:24px}
+.err{color:var(--bad);font-weight:700;min-height:1.2em;margin:8px 0 0}
+.glist{list-style:none;margin:0 0 14px;padding:0}.glist li{display:flex;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--grid)}.glist li>span:first-child{flex:1}
+.glist .btn{min-height:44px;padding:4px 14px;font-size:15px}
+.forgot{margin-top:18px}.forgot summary{cursor:pointer;color:var(--blue);font-weight:700;min-height:44px;display:flex;align-items:center}
+table{width:100%;border-collapse:collapse;margin-top:8px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--grid)}th{font-size:14px;color:var(--muted)}
+.modal{position:fixed;inset:0;background:rgba(10,16,35,.55);display:grid;place-items:center;z-index:20;padding:16px}
+.dlg{background:var(--paper);border-radius:18px;padding:22px;width:min(440px,100%)}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:12px 18px;border-radius:14px;font-weight:700;z-index:30;max-width:90vw}
+@media (max-width:600px){.starhero{grid-template-columns:1fr;justify-items:start}.hidesm{display:none}.navlink{padding:6px 8px}.brand{font-size:0;gap:0}}
+@media (max-width:600px){.hero{grid-template-columns:1fr}.line{font-size:22px}.fld input{width:4.6em;font-size:22px}}
+@media (prefers-reduced-motion:no-preference){.fb{animation:pop .25s ease-out}@keyframes pop{from{transform:translateY(6px);opacity:0}to{transform:none;opacity:1}}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#start" aria-label="Wurzelwerk – zur Übersicht">
+    <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M3 17 L8 15 L12 26 L18 4 L28 4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Wurzelwerk
+  </a>
+  <nav class="topnav" aria-label="Bereiche"><a href="#belohnungen" class="navlink starnav" id="starNav" aria-label="Sterne und Belohnungen"></a><a href="#eltern" class="navlink" id="parentNav">Eltern</a></nav>
+  <div class="goalmini" id="goalMini" aria-live="polite"></div>
+</header>
+<main class="wrap">
+  <div class="banner" id="storeWarn" hidden></div>
+  <div id="app"></div>
+</main>
+<script>
+{
+'use strict';
+/* ================= Hilfsfunktionen ================= */
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a;};
+const near=(a,b)=>typeof a==='number'&&Math.abs(a-b)<1e-9*Math.max(1,Math.abs(b));
+const isSq=n=>Number.isInteger(n)&&n>=0&&Math.round(Math.sqrt(n))**2===n;
+const sqPart=n=>{let f=1;for(let i=2;i*i<=n;i++)if(n%(i*i)===0)f=i;return f;};
+function fmt(x){if(Math.abs(x)<1e-12)x=0;let s=String(+x.toFixed(8)).replace('.',',');return s[0]==='-'?'−'+s.slice(1):s;}
+const par=v=>v<0?`(${fmt(v)})`:fmt(v);
+const R=x=>`<span class="rad"><span class="rs">√</span><span class="rr">${x}</span></span>`;
+const F=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const M=x=>`<span class="m">${x}</span>`;
+const X2='x<sup>2</sup>';
+function frac(p,q){if(q<0){p=-p;q=-q;}const g=gcd(p,q)||1;p/=g;q/=g;if(q===1)return fmt(p);return(p<0?'−':'')+F(Math.abs(p),q);}
+function cr(c,r){if(c===0)return'0';return(c===1?'':c===-1?'−':fmt(c))+R(r);}
+function term(c,body,first){const a=Math.abs(c);const t=(a===1?'':fmt(a))+body;return first?(c<0?'−':'')+t:(c<0?' − ':' + ')+t;}
+const pow=(b,e)=>e===1?b:`${b}<sup>${e}</sup>`;
+function monoH(o){if(o.k===0)return fmt(o.c);const v=pow('a',o.k);return(o.c===1?'':o.c===-1?'−':fmt(o.c))+v;}
+const xm=p=>p>0?`x − ${p}`:`x + ${-p}`;
+function today(d=new Date()){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function listJoin(a){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' und '+a[a.length-1];}
+
+/* ================= Eingaben lesen ================= */
+function normS(raw){return String(raw).trim().replace(/[−‒–—―﹣－]/g,'-').replace(/\s+/g,'');}
+function parseNum(raw){
+  if(raw==null||!String(raw).trim())return{empty:true};
+  let s=normS(raw).replace(/^\+/,'');
+  let m=s.match(/^(-?)(\d+(?:[.,]\d+)?)[\/:÷](-?)(\d+(?:[.,]\d+)?)$/);
+  if(m){const a=Number(m[2].replace(',','.')),b=Number(m[4].replace(',','.'));if(b===0)return{bad:true,why:'Der Nenner darf nicht 0 sein.'};let v=a/b;if((m[1]==='-')!==(m[3]==='-'))v=-v;return{value:v,frac:true};}
+  if(/^-?(\d+([.,]\d*)?|[.,]\d+)$/.test(s))return{value:Number(s.replace(',','.'))};
+  return{bad:true};
+}
+function parseMono(raw){
+  if(raw==null||!String(raw).trim())return{empty:true};
+  let s=normS(raw).replace(/[·*×]/g,'').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g,ch=>'^'+'⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(ch));
+  const m=s.match(/^(-)?(\d+(?:[.,]\d+)?)?(?:(a)(?:\^?(\d+))?)?$/i);
+  if(!m||(!m[2]&&!m[3]))return{bad:true};
+  let c=m[2]?Number(m[2].replace(',','.')):1;if(m[1])c=-c;
+  return{value:{c,k:m[3]?(m[4]?Number(m[4]):1):0}};
+}
+
+/* ================= Themen & Stufen ================= */
+const TOPICS=[
+ {id:'mengen',name:'Zahlenmengen',ex:'ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ'},
+ {id:'gleichungen',name:'Quadratische Gleichungen',ex:'x² = 9'},
+ {id:'gesetze',name:'Wurzelgesetze',ex:'√8 : √2'},
+ {id:'ziehen',name:'Teilweises Wurzelziehen',ex:'√18 = 3√2'},
+ {id:'terme',name:'Wurzelterme zusammenfassen',ex:'2√7 + 3√7'}];
+/* Fächer-Katalog. Neues Fach = neuer Eintrag hier (eindeutige Themen-IDs, z. B. 'englisch.vokabeln')
+   plus passende Fertigkeiten in SK und PLAN. Vorhandene Lernstände bleiben dabei unberührt. */
+const SUBJECTS=[{id:'mathe',name:'Mathe',title:'Wurzeln, Gleichungen, Zahlenmengen',topics:TOPICS}];
+const SUBJECT=Object.fromEntries(SUBJECTS.map(s=>[s.id,s]));
+const ALL_TOPICS=SUBJECTS.flatMap(s=>s.topics.map(t=>({...t,subject:s.id})));
+const TOPIC=Object.fromEntries(ALL_TOPICS.map(t=>[t.id,t]));
+const LEVELS=['Grundlagen','Anwenden','Kombinieren'];
+
+/* ================= Aufgabenfamilien =================
+   Jede Fertigkeit: gen(level, prev) -> params, view(p) -> Darstellung,
+   check(p, werte, out) -> richtig?, ans(p) -> Musterwerte (für Selbsttests) */
+const SK={};
+
+/* ---------- Zahlenmengen ---------- */
+const SETS=[{h:'ℕ',d:'natürlich, ab 1'},{h:'ℕ₀',d:'natürlich mit 0'},{h:'ℤ',d:'ganz'},{h:'ℚ',d:'rational'},{h:'ℝ',d:'reell'}];
+const NNOTE='Hier gilt: ℕ = {1; 2; 3; …} ohne 0 und ℕ₀ = {0; 1; 2; …} mit 0.';
+const PROD_PAIRS=[[2,8],[2,18],[3,12],[3,27],[2,32],[5,20],[6,24],[7,28],[5,45],[2,50],[3,48],[8,18],[6,54],[10,40],[3,75],[12,27]];
+const QUOT={2:[8,18,32,50,72,98],3:[12,27,48,75],5:[20,45,80],6:[24,54],7:[28,63]};
+const NONSQ=[2,3,5,6,7,8,10,11,12,13,15,17,19,20];
+const NUMKINDS=[['pos','neg','zero','frac','dec','fracint'],['per','sq','negsq','irr','pi','sqfrac','neg','frac'],['prod','quot','squared','irrsum','decsq','per','irr','negsq','sqfrac']];
+function genNumber(kind){
+  const sg=()=>Math.random()<.5?-1:1;
+  switch(kind){
+  case'pos':{const n=ri(2,250);return{h:fmt(n),s:0,why:`${n} ist eine positive ganze Zahl.`};}
+  case'neg':{const n=-ri(2,99);return{h:fmt(n),s:2,why:`${fmt(n)} ist eine ganze Zahl, aber negativ.`};}
+  case'zero':return{h:'0',s:1,why:'0 ist eine ganze Zahl, aber weder positiv noch negativ.'};
+  case'frac':{let q,p;do{q=ri(2,9);p=ri(1,3*q);}while(p%q===0);const s=sg();const h=(s<0?'−':'')+F(p,q);return{h,s:3,why:`${h} ist ein Bruch, der keine ganze Zahl ergibt (${p} : ${q} geht nicht auf).`};}
+  case'dec':{const [p,q]=pick([[1,2],[1,4],[3,4],[3,2],[5,2],[1,5],[2,5],[1,8],[15,4],[7,20],[9,4]]);const v=sg()*p/q;return{h:fmt(v),s:3,why:`${fmt(v)} = ${frac(Math.sign(v)*p,q)} ist eine abbrechende Dezimalzahl, also ein Bruch, aber keine ganze Zahl.`};}
+  case'fracint':{const k=ri(2,9),q=ri(2,6),s=sg();const h=(s<0?'−':'')+F(k*q,q);return{h,s:s<0?2:0,why:`${h} = ${fmt(s*k)}, denn ${k*q} : ${q} = ${k}.`};}
+  case'per':{const d=ri(1,8),n=ri(0,2);const h=`${n},<span class="ov">${d}</span>`;return{h,s:3,why:`${h} ist eine periodische Dezimalzahl und lässt sich als Bruch schreiben: ${h} = ${frac(9*n+d,9)}.`};}
+  case'sq':{const k=ri(2,15);return{h:R(k*k),s:0,why:`${R(k*k)} = ${k}, weil ${k} · ${k} = ${k*k}.`};}
+  case'negsq':{const k=ri(2,12);return{h:'−'+R(k*k),s:2,why:`−${R(k*k)} = −${k}, eine negative ganze Zahl.`};}
+  case'irr':{const n=pick(NONSQ);return{h:R(n),s:4,irr:true,why:`${n} ist keine Quadratzahl. Deshalb ist ${R(n)} irrational: Die Dezimaldarstellung bricht nie ab und wird nie periodisch.`};}
+  case'pi':return{h:'π',s:4,irr:true,why:'π ist irrational: Die Dezimaldarstellung 3,14159… bricht nie ab und wird nie periodisch.'};
+  case'sqfrac':{let p,q;do{p=ri(1,9);q=ri(2,10);}while(gcd(p,q)!==1);const neg=Math.random()<.3;const h=(neg?'−':'')+R(F(p*p,q*q));return{h,s:3,why:`${h} = ${neg?'−':''}${F(p,q)}, weil ${p} · ${p} = ${p*p} und ${q} · ${q} = ${q*q}. Das ist ein Bruch, aber keine ganze Zahl.`};}
+  case'prod':{const[a,b]=pick(PROD_PAIRS);const n=Math.round(Math.sqrt(a*b));return{h:R(a)+' · '+R(b),s:0,why:`${R(a)} · ${R(b)} = ${R(a*b)} = ${n}.`};}
+  case'quot':{const b=pick(Object.keys(QUOT)).valueOf()*1;const a=pick(QUOT[b]);const n=Math.round(Math.sqrt(a/b));return{h:R(a)+' : '+R(b),s:0,why:`${R(a)} : ${R(b)} = ${R(a/b)} = ${n}.`};}
+  case'squared':{const n=pick(NONSQ);return{h:`(${R(n)})<sup>2</sup>`,s:0,why:`(${R(n)})<sup>2</sup> = ${R(n)} · ${R(n)} = ${n}.`};}
+  case'irrsum':{const k=ri(1,5),n=pick([2,3,5,7]);return{h:`${k} + ${R(n)}`,s:4,irr:true,why:`${R(n)} ist irrational. Eine ganze Zahl plus eine irrationale Zahl ist wieder irrational.`};}
+  case'decsq':{const r=pick([0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1.1,1.2]);const v=+(r*r).toFixed(4);return{h:R(fmt(v)),s:3,why:`${R(fmt(v))} = ${fmt(r)}, weil ${fmt(r)} · ${fmt(r)} = ${fmt(v)}. ${fmt(r)} ist eine abbrechende Dezimalzahl, also ein Bruch.`};}
+  }
+}
+SK['m.class']={topic:'mengen',
+ gen(level,prev){const q=prev?prev.q:pick(['all','smallest']);let kind=prev?prev.kind:pick(NUMKINDS[level]);if(prev&&kind==='zero')kind=pick(['neg','pos']);if(prev&&kind==='pi')kind='irr';let num,t=0;do{num=genNumber(kind);}while(prev&&num.h===prev.num.h&&++t<30);return{q,kind,num};},
+ view(p){return{lead:p.q==='all'?'Wähle alle Zahlenmengen, zu denen die Zahl gehört.':'Wähle die kleinste Zahlenmenge, zu der die Zahl gehört.',
+   task:p.num.h,note:NNOTE,
+   lines:[{parts:[{f:'sel',kind:p.q==='all'?'multi':'choice',label:p.q==='all'?'Alle zutreffenden Mengen (Mehrfachauswahl)':'Kleinste passende Menge',opts:SETS.map((s,i)=>({v:String(i),h:s.h,sub:s.d}))}]}],
+   hint:'Rechne den Ausdruck zuerst aus, wenn das geht. Prüfe dann von klein nach groß: ℕ ⊂ ℕ₀ ⊂ ℤ ⊂ ℚ ⊂ ℝ. Jede Menge ist in der nächsten enthalten.',
+   solution:[p.num.why,`Kleinste passende Menge: ${SETS[p.num.s].h}.`,p.q==='all'?`Damit gehört die Zahl zu ${listJoin(SETS.slice(p.num.s).map(s=>s.h))}.`:'Weil ℕ ⊂ ℕ₀ ⊂ ℤ ⊂ ℚ ⊂ ℝ, gehört sie auch zu allen größeren Mengen.'].filter(Boolean)};},
+ notIn(p,list){const n=p.num,h=n.h;if(!list.length)return'';
+   if(n.s===4)return`${h} ist irrational und liegt deshalb nicht in ${listJoin(list)}.`;
+   if(n.s===3)return`${h} ist keine ganze Zahl und liegt deshalb nicht in ${listJoin(list)}.`;
+   if(n.s===2)return`${h} ist negativ und liegt deshalb nicht in ${listJoin(list)}.`;
+   return'0 gehört hier nicht zu ℕ, weil ℕ = {1; 2; 3; …} festgelegt ist. 0 liegt aber in ℕ₀.';},
+ check(p,v,out){const s=p.num.s;
+   if(p.q==='all'){const ch=new Set(v.sel.map(Number));const wrongIn=[],missing=[];
+     for(let i=0;i<5;i++){if(ch.has(i)&&i<s)wrongIn.push(SETS[i].h);if(!ch.has(i)&&i>=s)missing.push(SETS[i].h);}
+     if(!wrongIn.length&&!missing.length)return true;
+     out.marks.sel=false;out.msgs.push(p.num.why);
+     if(wrongIn.length)out.msgs.push(this.notIn(p,wrongIn));
+     if(missing.length){out.msgs.push(`Es fehlt: ${listJoin(missing)}. `+(s<4?`Weil ℕ ⊂ ℕ₀ ⊂ ℤ ⊂ ℚ ⊂ ℝ gilt, liegt eine Zahl aus ${SETS[s].h} auch in jeder größeren Menge.`:'Alle Zahlen auf dem Zahlenstrahl sind reell.'));}
+     return false;}
+   const c=Number(v.sel);if(c===s)return true;out.marks.sel=false;
+   if(c>s)out.msgs.push(`${p.num.h} liegt zwar in ${SETS[c].h}, aber schon in der kleineren Menge ${SETS[s].h}. ${p.num.why}`);
+   else out.msgs.push(this.notIn(p,[SETS[c].h])+' '+p.num.why);
+   return false;},
+ ans(p){return{sel:p.q==='all'?[0,1,2,3,4].filter(i=>i>=p.num.s).map(String):String(p.num.s)};}};
+
+SK['m.per']={topic:'mengen',
+ gen(level,prev){let d,n,t=0;do{d=ri(1,8);n=ri(0,2);}while(prev&&prev.d===d&&prev.n===n&&++t<30);return{d,n};},
+ h(p){return`${p.n},<span class="ov">${p.d}</span>`;},
+ view(p){const h=this.h(p);return{lead:'Schreibe die periodische Dezimalzahl als Bruch.',task:h,note:'Den Strich über der Ziffer liest man „Periode“: Die Ziffer wiederholt sich unendlich oft.',
+   lines:[{parts:[h,' = ',{f:'b',label:'Bruch, z. B. 2/7',w:true}]}],
+   hint:'Rechne 1 : 9 schriftlich aus. Was fällt dir auf?',
+   solution:['1 : 9 = 0,111… = 0,<span class="ov">1</span>, also '+F(1,9)+' = 0,<span class="ov">1</span>.',`${p.d} · ${F(1,9)} = ${F(p.d,9)} = 0,<span class="ov">${p.d}</span>`+(gcd(p.d,9)>1?` = ${frac(p.d,9)}`:'')+'.',p.n?`Mit dem Ganzen: ${p.n} + ${F(p.d,9)} = ${F(9*p.n+p.d,9)}`+(gcd(9*p.n+p.d,9)>1?` = ${frac(9*p.n+p.d,9)}`:'')+'.':''].filter(Boolean)};},
+ check(p,v,out,raw){const want=(9*p.n+p.d)/9;if(near(v.b,want))return true;out.marks.b=false;const h=this.h(p);
+   if(!raw.b.includes('/')&&Math.abs(v.b-want)<0.05)out.msgs.push(`${fmt(v.b)} ist eine abbrechende Dezimalzahl, sie endet nach einigen Stellen. ${h} geht dagegen unendlich weiter. Deshalb ist ${fmt(v.b)} nur ein Näherungswert.`);
+   else if(near(v.b,p.n+p.d/10))out.msgs.push(`Dein Bruch ergibt ${fmt(v.b)} – dort hört die Zahl nach einer Nachkommastelle auf. ${h} geht aber unendlich weiter.`);
+   else out.msgs.push(`Dein Bruch ergibt ${fmt(v.b)}${Math.abs(v.b)<100?'…':''}, nicht ${h}.`);
+   out.msgs.push(`Es gilt ${F(1,9)} = 0,<span class="ov">1</span>, also ${F(p.d,9)} = 0,<span class="ov">${p.d}</span>.`);return false;},
+ ans(p){return{b:`${9*p.n+p.d}/9`};}};
+
+const PROOF_PAT={sq:{pos:[1,4,9,16,25,36],t:'1, 4, 9, 16, 25, … (Quadratzahlen)'},pow:{pos:[1,2,4,8,16,32],t:'1, 2, 4, 8, 16, … (immer verdoppelt)'},tri:{pos:[1,3,6,10,15,21,28],t:'1, 3, 6, 10, 15, … (jeweils 1 mehr Abstand)'}};
+const PROOF_ST=[
+ {id:'A',ok:true,h:'Es kommen unendlich viele Einsen vor.',w:'Die Stellenfolge hört nie auf, also kommen immer wieder Einsen.'},
+ {id:'B',ok:true,h:'Die Nullen-Lücken zwischen zwei Einsen werden immer länger.',w:'Die Abstände der Stellen wachsen, also auch die Lücken.'},
+ {id:'C',ok:true,h:'Wäre x periodisch mit Periodenlänge p, käme ab einer Stelle in je p Stellen wieder eine 1 – oder ab dort nie mehr eine.',w:'So ist „periodisch“ festgelegt: Ein Block fester Länge wiederholt sich.'},
+ {id:'D',ok:true,h:'Beides passt nicht zu x. Also ist x nicht periodisch und damit irrational.',w:'Das ist der Schluss aus den Schritten davor.'},
+ {id:'E',ok:false,h:'x ist irrational, weil x unendlich viele Nachkommastellen hat.',w:'0,<span class="ov">3</span> hat auch unendlich viele Nachkommastellen und ist trotzdem rational (= 1/3). Entscheidend ist, ob sich ein Block regelmäßig wiederholt.'},
+ {id:'F',ok:false,h:'x ist rational, weil nur die Ziffern 0 und 1 vorkommen.',w:'Welche Ziffern vorkommen, entscheidet nichts. Es kommt darauf an, ob die Ziffernfolge ab einer Stelle periodisch ist.'},
+ {id:'G',ok:false,h:'x ist periodisch, weil die Einsen immer wieder kommen.',w:'Periodisch heißt: Ein Block mit fester Länge wiederholt sich. Hier wachsen die Abstände, eine feste Blocklänge gibt es nicht.'}];
+SK['m.proof']={topic:'mengen',
+ gen(level,prev){let pat;do{pat=pick(Object.keys(PROOF_PAT));}while(prev&&pat===prev.pat);const fs=shuffle(['E','F','G']).slice(0,2);return{pat,order:shuffle(['A','B','C','D',...fs])};},
+ digits(p){const pos=PROOF_PAT[p.pat].pos;let s='';for(let i=1;i<=Math.min(pos[pos.length-1],30);i++)s+=pos.includes(i)?'1':'0';return s;},
+ view(p){const st=p.order.map(id=>PROOF_ST.find(s=>s.id===id));return{lead:`An den Nachkommastellen ${PROOF_PAT[p.pat].t} steht eine 1, an allen anderen eine 0.`,
+   task:`x = 0,${this.digits(p)}…`,note:NNOTE,
+   lines:[{parts:[{f:'rat',kind:'choice',label:'Ist x rational?',opts:[{v:'ja',h:'Ja',sub:'x lässt sich als Bruch schreiben'},{v:'nein',h:'Nein',sub:'x ist irrational'}]}]},
+     {parts:[{f:'set',kind:'choice',label:'Kleinste Zahlenmenge, zu der x gehört',opts:SETS.map((s,i)=>({v:String(i),h:s.h,sub:s.d}))}]},
+     {parts:[{f:'why',kind:'multi',long:true,label:'Welche Begründungsschritte sind richtig? Wähle alle zutreffenden.',opts:st.map(s=>({v:s.id,h:s.h}))}]}],
+   hint:'Eine Zahl ist genau dann rational, wenn ihre Dezimaldarstellung abbricht oder ab einer Stelle periodisch wird. Kann sich bei x ein Block fester Länge wiederholen?',
+   solution:['x bricht nicht ab, denn es kommen immer wieder Einsen.','Die Nullen-Lücken werden immer länger. Ein sich wiederholender Block fester Länge müsste eine 1 enthalten – dann kämen die Einsen in festen Abständen – oder nur aus Nullen bestehen – dann käme keine 1 mehr. Beides passt nicht.','Also ist x nicht periodisch, damit irrational, und die kleinste passende Menge ist ℝ.','Richtige Schritte: '+st.filter(s=>s.ok).map(s=>'„'+s.h+'“').join(' ')]};},
+ check(p,v,out){let ok=true;
+   if(v.rat!=='nein'){ok=false;out.marks.rat=false;out.msgs.push('x ist nicht rational. Eine Zahl ist genau dann rational, wenn ihre Dezimaldarstellung abbricht oder periodisch wird – beides trifft auf x nicht zu.');}
+   if(v.set!=='4'){ok=false;out.marks.set=false;out.msgs.push(v.set==='3'?'x liegt nicht in ℚ, weil x irrational ist. Die kleinste passende Menge ist ℝ.':`Weil x keine ganze Zahl ist (x liegt zwischen 0 und 1), passt ${SETS[+v.set].h} nicht. Da x irrational ist, liegt x nur in ℝ.`);}
+   const chosen=new Set(v.why);const bad=p.order.filter(id=>chosen.has(id)!==PROOF_ST.find(s=>s.id===id).ok);
+   if(bad.length){ok=false;out.marks.why=false;for(const id of bad){const s=PROOF_ST.find(q=>q.id===id);out.msgs.push(s.ok?`Dieser Schritt gehört dazu: „${s.h}“ ${s.w}`:`Dieser Schritt stimmt nicht: „${s.h}“ ${s.w}`);}}
+   return ok;},
+ ans(p){return{rat:'nein',set:'4',why:p.order.filter(id=>PROOF_ST.find(s=>s.id===id).ok)};}};
+
+/* ---------- Quadratische Gleichungen ---------- */
+const COUNT_OPTS=[{v:'2',h:'zwei Lösungen'},{v:'1',h:'eine Lösung'},{v:'0',h:'keine reelle Lösung'}];
+function solLines(){return[
+ {parts:[{f:'count',kind:'choice',label:'Wie viele reelle Lösungen gibt es?',opts:COUNT_OPTS}]},
+ {show:v=>v.count==='2',parts:['x₁ = ',{f:'x1',label:'erste Lösung'},'   x₂ = ',{f:'x2',label:'zweite Lösung'}]},
+ {show:v=>v.count==='1',parts:['x = ',{f:'x',label:'Lösung'}]}];}
+function solCheck(v,sol,ctx,out){
+  const want=sol.length,cnt=Number(v.count);out.marks.count=cnt===want;
+  const ent=cnt===2?[['x1',v.x1],['x2',v.x2]]:cnt===1?[['x',v.x]]:[];
+  const pool=sol.slice(),okv=[];
+  for(const[id,x]of ent){const i=pool.findIndex(s=>near(x,s));if(i>=0){pool.splice(i,1);out.marks[id]=true;okv.push(x);}else out.marks[id]=false;}
+  if(cnt===want&&ent.every(([id])=>out.marks[id]))return true;
+  if(ctx.special&&ctx.special(ent.map(e=>e[1]),out))return false;
+  if(okv.length)out.msgs.push(`${okv.map(x=>'x = '+fmt(x)).join(' und ')} ${okv.length>1?'stimmen':'stimmt'}.`);
+  if(cnt!==want)out.msgs.push(ctx.why);
+  for(const[id,x]of ent)if(!out.marks[id]){
+    if(sol.some(s=>near(s,x)))out.msgs.push(`x = ${fmt(x)} hast du doppelt eingetragen. Gesucht sind zwei verschiedene Zahlen.`);
+    else out.msgs.push(`Probe mit x = ${fmt(x)}: ${ctx.probe(x)} – das passt nicht.`);}
+  return false;}
+function solAns(sol){return sol.length===2?{count:'2',x1:fmt(sol[0]),x2:fmt(sol[1])}:sol.length===1?{count:'1',x:fmt(sol[0])}:{count:'0'};}
+const solText=sol=>sol.length?`L = {${sol.map(fmt).join('; ')}}`:'L = { } (keine reelle Lösung)';
+function genSqVal(kind){
+  if(kind==='int'){const r=ri(1,13);return{c:r*r,r};}
+  if(kind==='dec'){const r=pick([0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1.1,1.2,1.3,1.5,2.5]);return{c:+(r*r).toFixed(4),r};}
+  if(kind==='zero')return{c:0,r:0};
+  const k=ri(2,10);return{c:-k*k,r:null};}
+SK['g.basic']={topic:'gleichungen',
+ gen(level,prev){let kind=prev?prev.kind:pick(['int','int','dec','dec','zero','neg','neg']);if(prev&&kind==='zero')kind='neg';let g,t=0;do{g=genSqVal(kind);}while(prev&&g.c===prev.c&&++t<30);return{kind,c:g.c,r:g.r};},
+ sol(p){return p.c>0?[-p.r,p.r]:p.c===0?[0]:[];},
+ why(p){return p.c>0?`Es gibt zwei Zahlen mit dem Quadrat ${fmt(p.c)}: ${fmt(p.r)} und −${fmt(p.r)}, denn auch (−${fmt(p.r)})² = ${fmt(p.c)}.`:p.c===0?'Nur 0 · 0 = 0. Deshalb gibt es genau eine Lösung: x = 0.':`Ein Quadrat ist nie negativ: Zum Beispiel ist 8² = 64 und auch (−8)² = 64. Deshalb hat x² = ${fmt(p.c)} keine reelle Lösung.`;},
+ view(p){return{lead:'Löse die Gleichung. Gib alle reellen Lösungen an.',task:`${X2} = ${fmt(p.c)}`,lines:solLines(),
+   hint:'Welche Zahlen ergeben mit sich selbst malgenommen die rechte Seite? Denk auch an negative Zahlen – und daran, dass ein Quadrat nie negativ ist.',
+   solution:p.c>0?[`${R(fmt(p.c))} = ${fmt(p.r)}, weil ${fmt(p.r)} · ${fmt(p.r)} = ${fmt(p.c)}. Die Wurzel ist eine einzige, nicht negative Zahl.`,`Die Gleichung hat aber zwei Lösungen, denn auch (−${fmt(p.r)}) · (−${fmt(p.r)}) = ${fmt(p.c)}.`,solText(this.sol(p))]:[this.why(p),solText(this.sol(p))]};},
+ check(p,v,out){return solCheck(v,this.sol(p),{why:this.why(p),probe:x=>`${par(x)}² = ${fmt(x*x)}, nicht ${fmt(p.c)}`},out);},
+ ans(p){return solAns(this.sol(p));}};
+
+SK['g.lin']={topic:'gleichungen',
+ gen(level,prev){const kind=prev?prev.kind:pick(['two','two','two','zero','neg']);let a,b,s,d,t=0;
+   do{a=ri(2,7);b=Math.random()<.15?0:ri(-20,20);s=kind==='two'?ri(1,7)**2:kind==='zero'?0:-(ri(1,5)**2);d=a*s+b;}while(prev&&a===prev.a&&s===prev.s&&++t<30);return{kind,a,b,s,d};},
+ lhs(p){return`${p.a}${X2}`+(p.b?(p.b>0?` + ${p.b}`:` − ${-p.b}`):'');},
+ sol(p){const r=Math.sqrt(Math.max(p.s,0));return p.s>0?[-r,r]:p.s===0?[0]:[];},
+ steps(p){const st=[];if(p.b)st.push(`${p.b>0?`−${p.b}`:`+${-p.b}`} auf beiden Seiten: ${p.a}${X2} = ${fmt(p.d)} ${p.b>0?'−':'+'} ${Math.abs(p.b)} = ${fmt(p.d-p.b)}`);st.push(`: ${p.a} auf beiden Seiten: ${X2} = ${fmt(p.d-p.b)} : ${p.a} = ${fmt(p.s)}`);return st;},
+ view(p){const sol=this.sol(p);return{lead:'Löse die Gleichung. Bringe sie zuerst auf die Form x² = …',task:`${this.lhs(p)} = ${fmt(p.d)}`,
+   lines:[{parts:[`${X2} = `,{f:'sq',label:'Zwischenschritt x²'}]},...solLines()],
+   hint:`Isoliere zuerst ${X2}: Bringe die Zahl ohne x auf die andere Seite und teile dann durch den Faktor vor ${X2}.`,
+   solution:[...this.steps(p),SK['g.basic'].why({c:p.s,r:Math.sqrt(Math.max(p.s,0))}),solText(sol)]};},
+ check(p,v,out){let ok=true;
+   if(!near(v.sq,p.s)){ok=false;out.marks.sq=false;
+     if(p.b&&near(v.sq,p.d-p.b))out.msgs.push(`${p.a}${X2} = ${fmt(p.d-p.b)} stimmt. Teile jetzt noch durch ${p.a}: ${X2} = ${fmt(p.d-p.b)} : ${p.a} = ${fmt(p.s)}.`);
+     else if(p.b&&near(v.sq,(p.d+p.b)/p.a))out.msgs.push(`Achte auf das Vorzeichen: Bei ${p.b>0?'+ '+p.b:'− '+(-p.b)} musst du auf beiden Seiten ${p.b>0?p.b+' abziehen':(-p.b)+' addieren'}. Dann ist ${p.a}${X2} = ${fmt(p.d-p.b)}, nicht ${fmt(p.d+p.b)}.`);
+     else out.msgs.push(`Du hast ${X2} = ${fmt(v.sq)} eingetragen. So kommst du auf ${X2}: `+this.steps(p).join('; ')+'.');}
+   else out.marks.sq=true;
+   const solOk=solCheck(v,this.sol(p),{why:SK['g.basic'].why({c:p.s,r:Math.sqrt(Math.max(p.s,0))}),
+     probe:x=>`${p.a} · ${par(x)}²${p.b?(p.b>0?' + '+p.b:' − '+(-p.b)):''} = ${fmt(p.a*x*x+p.b)}, nicht ${fmt(p.d)}`},out);
+   if(!ok&&!solOk){const mine=v.sq>0?[-Math.sqrt(v.sq),Math.sqrt(v.sq)]:v.sq===0?[0]:[];const ent=v.count==='2'?[v.x1,v.x2]:v.count==='1'?[v.x]:[];
+     if(ent.length===mine.length&&mine.every(m=>ent.some(e=>near(e,m))))out.msgs.push(`Von deinem Wert ${X2} = ${fmt(v.sq)} aus hast du richtig weitergerechnet – der Fehler liegt im ersten Schritt.`);}
+   return ok&&solOk;},
+ ans(p){return{sq:fmt(p.s),...solAns(this.sol(p))};}};
+
+SK['g.shift']={topic:'gleichungen',
+ gen(level,prev){const kind=prev?prev.kind:pick(['two','two','two','zero','neg']);let p,q,t=0;
+   do{p=ri(-7,7)||1;q=kind==='two'?ri(1,8)**2:kind==='zero'?0:-(ri(1,8)**2);}while(prev&&p===prev.p&&q===prev.q&&++t<30);return{kind,p,q};},
+ sol(p){const r=Math.sqrt(Math.max(p.q,0));return p.q>0?[p.p-r,p.p+r]:p.q===0?[p.p]:[];},
+ why(p){const r=Math.sqrt(Math.max(p.q,0));return p.q>0?`${p.q} ist positiv, also gibt es zwei Möglichkeiten: ${xm(p.p)} = ${r} oder ${xm(p.p)} = −${r}.`:p.q===0?`Nur 0² = 0. Also muss ${xm(p.p)} = 0 sein – genau eine Lösung: x = ${fmt(p.p)}.`:`Ein Quadrat ist nie negativ. (${xm(p.p)})² = ${fmt(p.q)} hat deshalb keine reelle Lösung.`;},
+ view(p){const r=Math.sqrt(Math.max(p.q,0)),sol=this.sol(p);const L=solLines();
+   L.splice(1,0,{show:v=>v.count==='2',parts:[`${xm(p.p)} = ±`,{f:'w',label:'Zwischenschritt: Wert ohne ±'}]});
+   return{lead:'Löse die Gleichung. Gib alle reellen Lösungen an.',task:`(${xm(p.p)})<sup>2</sup> = ${fmt(p.q)}`,lines:L,
+   hint:`Betrachte die Klammer als ein Ganzes: Welche Zahlen kann ${xm(p.p)} sein, damit ihr Quadrat ${fmt(p.q)} ergibt?`,
+   solution:p.q>0?[this.why(p),`Aus ${xm(p.p)} = ${r} folgt x = ${fmt(p.p)} + ${r} = ${fmt(p.p+r)}.`,`Aus ${xm(p.p)} = −${r} folgt x = ${fmt(p.p)} − ${r} = ${fmt(p.p-r)}.`,solText(sol)]:[this.why(p),solText(sol)]};},
+ check(p,v,out){const r=Math.sqrt(Math.max(p.q,0));let ok=true;
+   if(v.count==='2'&&p.q>0){if(near(v.w,r))out.marks.w=true;else{ok=false;out.marks.w=false;
+     out.msgs.push(near(v.w,p.q)?`Gesucht ist die Zahl, deren Quadrat ${p.q} ist: ${R(p.q)} = ${r}, weil ${r} · ${r} = ${p.q}. Du hast ${p.q} selbst eingetragen.`:`Probe: ${par(v.w)}² = ${fmt(v.w*v.w)}, nicht ${p.q}. Gesucht ist ${R(p.q)} = ${r}.`);}}
+   const special=(ent,o)=>{if(ent.length!==2||p.q<=0)return false;const same=(A,B)=>A.length===B.length&&A.every(a=>B.some(b=>near(a,b)))&&B.every(b=>A.some(a=>near(a,b)));
+     if(same(ent,[-r,r])){o.msgs.push(`x = ±${r} sind die Werte für ${xm(p.p)}, noch nicht für x. Rechne auf beiden Seiten ${p.p>0?'+ '+p.p:'− '+(-p.p)}: x = ${fmt(p.p)} + ${r} = ${fmt(p.p+r)} und x = ${fmt(p.p)} − ${r} = ${fmt(p.p-r)}.`);return true;}
+     if(same(ent,[-p.p-r,-p.p+r])){o.msgs.push(`Achte auf das Vorzeichen: Aus ${xm(p.p)} = ${r} folgt x = ${r} ${p.p>0?'+ '+p.p:'− '+(-p.p)} = ${fmt(p.p+r)}. Du hast mit ${fmt(-p.p)} statt ${fmt(p.p)} gerechnet.`);return true;}return false;};
+   const solOk=solCheck(v,this.sol(p),{why:this.why(p),special,probe:x=>`(${fmt(x)} ${p.p>0?'−':'+'} ${Math.abs(p.p)})² = ${fmt((x-p.p)**2)}, nicht ${fmt(p.q)}`},out);
+   return ok&&solOk;},
+ ans(p){const a=solAns(this.sol(p));if(p.q>0)a.w=fmt(Math.sqrt(p.q));return a;}};
+
+/* ---------- Wurzelgesetze ---------- */
+function rootStep(inn,r,res,out,mark){ // prüft √inn = r bei Eingabe res
+  if(near(res,inn)&&inn!==r){out.msgs.push(`Jetzt steht noch die Wurzel über der ${fmt(inn)}. Weil ${fmt(r)} · ${fmt(r)} = ${fmt(inn)} ist, gilt ${R(fmt(inn))} = ${fmt(r)}.`);}
+  else if(near(res,-r))out.msgs.push(`Eine Wurzel ist nie negativ: ${R(fmt(inn))} = ${fmt(r)}.`);
+  else out.msgs.push(`Probe: ${par(res)} · ${par(res)} = ${fmt(res*res)}, nicht ${fmt(inn)}. Weil ${fmt(r)} · ${fmt(r)} = ${fmt(inn)} ist, gilt ${R(fmt(inn))} = ${fmt(r)}.`);
+  out.marks[mark]=false;}
+SK['w.frac']={topic:'gesetze',
+ gen(level,prev){const kind=prev?prev.kind:pick(['frac','frac','dec']);let p,q,r,t=0;
+   if(kind==='dec'){do{r=pick([0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1.1,1.2,1.4,1.5]);}while(prev&&r===prev.r&&++t<30);return{kind,r,c:+(r*r).toFixed(4)};}
+   do{p=ri(1,9);q=ri(2,12);}while((gcd(p,q)!==1||(prev&&p===prev.p&&q===prev.q))&&++t<60);return{kind,p,q};},
+ view(p){if(p.kind==='dec')return{lead:'Berechne die Wurzel.',task:R(fmt(p.c)),lines:[{parts:[R(fmt(p.c)),' = ',{f:'res',label:'Ergebnis'}]}],
+     hint:`Welche Zahl ergibt mit sich selbst malgenommen ${fmt(p.c)}? Achte auf die Anzahl der Nachkommastellen.`,
+     solution:[`${fmt(p.r)} · ${fmt(p.r)} = ${fmt(p.c)}, also ${R(fmt(p.c))} = ${fmt(p.r)}.`]};
+   const P=p.p*p.p,Q=p.q*p.q;return{lead:'Berechne die Wurzel. Schreibe das Ergebnis als Bruch.',task:R(F(P,Q)),
+     lines:[{parts:[R(F(P,Q)),' = ',{frac:['n','d'],labels:['Zähler','Nenner']}]}],
+     hint:`Es gilt ${R(F('a','b'))} = ${F(R('a'),R('b'))}. Ziehe die Wurzel aus Zähler und Nenner einzeln.`,
+     solution:[`${R(F(P,Q))} = ${F(R(P),R(Q))}`,`${R(P)} = ${p.p}, weil ${p.p} · ${p.p} = ${P}; ${R(Q)} = ${p.q}, weil ${p.q} · ${p.q} = ${Q}.`,`Ergebnis: ${F(p.p,p.q)}`]};},
+ check(p,v,out){if(p.kind==='dec'){if(near(v.res,p.r))return true;rootStep(p.c,p.r,v.res,out,'res');return false;}
+   if(v.d===0){out.marks.d=false;out.msgs.push('Der Nenner darf nicht 0 sein.');return false;}
+   if(near(v.n/v.d,p.p/p.q)){if(!near(v.n,p.p))out.msgs.push(`Richtig – gekürzt lautet das Ergebnis ${F(p.p,p.q)}.`);return true;}
+   const P=p.p*p.p,Q=p.q*p.q;
+   if(near(v.n,P)&&near(v.d,Q)){out.marks.n=out.marks.d=false;out.msgs.push(`Du hast den Bruch unter der Wurzel übernommen. Ziehe noch aus Zähler und Nenner die Wurzel: ${R(P)} = ${p.p}, weil ${p.p} · ${p.p} = ${P}, und ${R(Q)} = ${p.q}, weil ${p.q} · ${p.q} = ${Q}.`);return false;}
+   if(near(v.n,p.p))out.marks.n=true;else rootStep(P,p.p,v.n,out,'n');
+   if(near(v.d,p.q))out.marks.d=true;else rootStep(Q,p.q,v.d,out,'d');
+   return false;},
+ ans(p){return p.kind==='dec'?{res:fmt(p.r)}:{n:String(p.p),d:String(p.q)};}};
+
+SK['w.def']={topic:'gesetze',
+ gen(level,prev){const form=prev?prev.form:pick(['negIn','negOut','plain','negIn']);let k,t=0;do{k=ri(2,12);}while(prev&&k===prev.k&&++t<30);return{form,k};},
+ expr(p){const K=p.k*p.k;return p.form==='negIn'?R('−'+K):p.form==='negOut'?'−'+R(K):R(K);},
+ view(p){const K=p.k*p.k;return{lead:'Welcher Wert gehört zu dem Term?',task:this.expr(p),
+   lines:[{parts:[{f:'sel',kind:'choice',label:'Wähle eine Antwort',opts:[{v:'p',h:fmt(p.k)},{v:'m',h:fmt(-p.k)},{v:'pm',h:'±'+p.k},{v:'nd',h:'in ℝ nicht definiert'}]}]}],
+   hint:'Steht das Minus unter der Wurzel oder davor? Eine reelle Wurzel ist nie negativ, und unter ihr darf keine negative Zahl stehen.',
+   solution:[p.form==='negIn'?`Unter der Wurzel steht −${K}. Keine reelle Zahl ergibt mit sich selbst malgenommen eine negative Zahl. Deshalb ist ${this.expr(p)} in ℝ nicht definiert.`:p.form==='negOut'?`${R(K)} = ${p.k}, und das Minus davor bleibt stehen: −${R(K)} = −${p.k}.`:`${R(K)} = ${p.k}, weil ${p.k} · ${p.k} = ${K}. Eine Wurzel hat genau einen Wert und ist nie negativ.`]};},
+ right(p){return p.form==='negIn'?'nd':p.form==='negOut'?'m':'p';},
+ check(p,v,out){if(v.sel===this.right(p))return true;out.marks.sel=false;const K=p.k*p.k,c=v.sel;
+   if(c==='pm')out.msgs.push(`Eine Wurzel hat genau einen Wert: ${R(K)} = ${p.k}. Das ± gehört zu Gleichungen wie ${X2} = ${K}, die zwei Lösungen haben.`);
+   else if(p.form==='negIn')out.msgs.push(`Unter der Wurzel steht −${K}. Aber ${p.k} · ${p.k} = ${K} und (−${p.k}) · (−${p.k}) = ${K} – keine reelle Zahl ergibt mit sich selbst malgenommen −${K}. Deshalb ist ${R('−'+K)} in ℝ nicht definiert.`);
+   else if(p.form==='negOut')out.msgs.push(c==='nd'?`Hier steht das Minus vor der Wurzel, nicht darunter. ${R(K)} = ${p.k}, also −${R(K)} = −${p.k}.`:`Das Minus vor der Wurzel bleibt stehen: −${R(K)} = −${p.k}.`);
+   else out.msgs.push(c==='nd'?`${K} ist positiv, also ist die Wurzel definiert: ${R(K)} = ${p.k}.`:`Eine Wurzel ist nie negativ: ${R(K)} = ${p.k}.`);
+   return false;},
+ ans(p){return{sel:this.right(p)};}};
+
+function genRootOp(op,prev){
+  if(op===':'){let b=prev?prev.b:Number(pick(Object.keys(QUOT)));const list=QUOT[b];let a;
+    if(prev){const i=list.indexOf(prev.a);a=list[(i+1)%list.length];}else a=pick(list);return{op,a,b};}
+  let pr,t=0;do{pr=pick(PROD_PAIRS);}while(prev&&pr.includes(prev.a)&&pr.includes(prev.b)&&++t<30);if(Math.random()<.4)pr=[pr[1],pr[0]];return{op,a:pr[0],b:pr[1]};}
+function rootOp(skill){return{topic:'gesetze',
+ gen(level,prev){return genRootOp(skill==='w.quot'?':':'*',prev);},
+ inn(p){return p.op===':'?p.a/p.b:p.a*p.b;},
+ view(p){const o=p.op===':'?':':'·',inn=this.inn(p),r=Math.sqrt(inn);return{lead:'Fasse unter einer Wurzel zusammen und berechne.',task:`${R(p.a)} ${o} ${R(p.b)}`,
+   lines:[{parts:[`${R(p.a)} ${o} ${R(p.b)} = `,{f:'in',rad:true,label:'Zahl unter der Wurzel'},' = ',{f:'res',label:'Ergebnis'}]}],
+   hint:p.op===':'?`Es gilt ${R('a')} : ${R('b')} = ${R('a : b')}. Rechne zuerst unter der Wurzel, dann ziehe die Wurzel.`:`Es gilt ${R('a')} · ${R('b')} = ${R('a · b')}. Rechne zuerst unter der Wurzel, dann ziehe die Wurzel.`,
+   solution:[`${R(p.a)} ${o} ${R(p.b)} = ${R(p.a+' '+o+' '+p.b)} = ${R(inn)}`,`${R(inn)} = ${r}, weil ${r} · ${r} = ${inn}.`]};},
+ check(p,v,out){const o=p.op===':'?':':'·',inn=this.inn(p),r=Math.sqrt(inn);const inOk=near(v.in,inn),resOk=near(v.res,r);
+   if(inOk&&resOk)return true;out.marks.in=inOk;out.marks.res=resOk;
+   if(inOk)out.msgs.push(`${p.a} ${o} ${p.b} = ${inn} stimmt.`);
+   else if(p.op===':'&&near(v.in,p.a-p.b))out.msgs.push(`Unter die Wurzel kommt der Quotient: ${R(p.a)} : ${R(p.b)} = ${R(p.a+' : '+p.b)}. Du hast ${fmt(v.in)} eingetragen, das ist ${p.a} − ${p.b}.`);
+   else if(p.op===':'&&near(v.in,p.a*p.b))out.msgs.push(`Hier wird geteilt, nicht multipliziert: ${p.a} : ${p.b} = ${inn}. Du hast ${fmt(v.in)} = ${p.a} · ${p.b} eingetragen.`);
+   else if(p.op!==':'&&near(v.in,p.a+p.b))out.msgs.push(`Unter die Wurzel kommt das Produkt: ${R(p.a)} · ${R(p.b)} = ${R(p.a+' · '+p.b)}. Du hast ${fmt(v.in)} eingetragen, das ist ${p.a} + ${p.b}.`);
+   else out.msgs.push(`Unter die Wurzel kommt ${p.a} ${o} ${p.b} = ${inn}. Du hast ${fmt(v.in)} eingetragen.`);
+   if(!resOk){if(!inOk&&v.res>=0&&near(v.res*v.res,v.in))out.msgs.push(`Von deinem Zwischenwert aus hast du die Wurzel richtig gezogen – der Fehler liegt im ersten Schritt. Richtig ist ${R(inn)} = ${r}.`);else rootStep(inn,r,v.res,out,'res');}
+   else if(!inOk)out.msgs.push(`Dein Endergebnis ${r} stimmt.`);
+   return false;},
+ ans(p){return{in:fmt(this.inn(p)),res:fmt(Math.sqrt(this.inn(p)))};}};}
+SK['w.quot']=rootOp('w.quot');SK['w.prod']=rootOp('w.prod');
+
+SK['w.combo']={topic:'gesetze',
+ gen(level,prev){let t=0;for(;;){const m=pick([2,3,4,5]),r=pick([2,3,4,5,6]),P=r*m;const opts=[];
+   for(const s of[2,3,5,6,7])if(P%s===0){const kl=P/s;for(let k=1;k<=kl;k++)if(kl%k===0){const l=kl/k,a=s*k*k,b=s*l*l;if(a!==b&&a<=200&&b<=200)opts.push([a,b]);}}
+   if(!opts.length)continue;const[a,b]=pick(opts);if(prev&&a===prev.a&&b===prev.b&&++t<30)continue;return{a,b,c:m*m,m,P,res:r};}},
+ view(p){return{lead:'Berechne Schritt für Schritt: erst das Produkt, dann die Division.',task:`(${R(p.a)} · ${R(p.b)}) : ${R(p.c)}`,
+   lines:[{parts:[`${R(p.a)} · ${R(p.b)} = `,{f:'pr',label:'Wert des Produkts'}]},{parts:[`(${R(p.a)} · ${R(p.b)}) : ${R(p.c)} = `,{f:'res',label:'Endergebnis'}]}],
+   hint:`Fasse zuerst ${R(p.a)} · ${R(p.b)} unter einer Wurzel zusammen und ziehe die Wurzel. Teile danach durch ${R(p.c)}.`,
+   solution:[`${R(p.a)} · ${R(p.b)} = ${R(p.a*p.b)} = ${p.P}, weil ${p.P} · ${p.P} = ${p.a*p.b}.`,`${R(p.c)} = ${p.m}.`,`${p.P} : ${p.m} = ${p.res}.`]};},
+ check(p,v,out){const prOk=near(v.pr,p.P),rOk=near(v.res,p.res);if(prOk&&rOk)return true;out.marks.pr=prOk;out.marks.res=rOk;
+   if(!prOk){if(near(v.pr,p.a*p.b))out.msgs.push(`${p.a} · ${p.b} = ${p.a*p.b} stimmt unter der Wurzel. Jetzt steht noch die Wurzel darüber: ${R(p.a*p.b)} = ${p.P}, weil ${p.P} · ${p.P} = ${p.a*p.b}.`);
+     else out.msgs.push(`${R(p.a)} · ${R(p.b)} = ${R(p.a+' · '+p.b)} = ${R(p.a*p.b)} = ${p.P}. Du hast ${fmt(v.pr)} eingetragen.`);}
+   else out.msgs.push(`Das Produkt ${p.P} stimmt.`);
+   if(!rOk){if(near(v.res,p.P/p.c))out.msgs.push(`Du hast durch ${p.c} geteilt. Geteilt wird aber durch ${R(p.c)} = ${p.m}: ${p.P} : ${p.m} = ${p.res}.`);
+     else if(!prOk&&near(v.res,v.pr/p.m))out.msgs.push(`Von deinem Produkt aus hast du richtig durch ${R(p.c)} = ${p.m} geteilt – der Fehler liegt im ersten Schritt.`);
+     else out.msgs.push(`Teile das Produkt durch ${R(p.c)} = ${p.m}: ${p.P} : ${p.m} = ${p.res}. Du hast ${fmt(v.res)} eingetragen.`);}
+   return false;},
+ ans(p){return{pr:String(p.P),res:String(p.res)};}};
+
+SK['w.abs']={topic:'gesetze',
+ gen(level,prev){const form=prev?prev.form:pick(['sqneg','xval']);let k,t=0;do{k=ri(2,15);}while(prev&&k===prev.k&&++t<30);return{form,k};},
+ view(p){const K=p.k*p.k;const task=p.form==='sqneg'?R(`(−${p.k})<sup>2</sup>`):`${R(X2)} für x = −${p.k}`;return{lead:'Berechne.',task,
+   lines:[{parts:[p.form==='sqneg'?R(`(−${p.k})<sup>2</sup>`):R(`(−${p.k})<sup>2</sup>`),' = ',{f:'res',label:'Ergebnis'}]}],
+   hint:'Rechne zuerst das Quadrat unter der Wurzel aus. Denk daran: Eine Wurzel ist nie negativ.',
+   solution:[`(−${p.k})² = ${K}.`,`${R(K)} = ${p.k}, weil ${p.k} · ${p.k} = ${K}.`,`Allgemein gilt ${R(X2)} = |x|, hier also |−${p.k}| = ${p.k}.`]};},
+ check(p,v,out){const K=p.k*p.k;if(near(v.res,p.k))return true;out.marks.res=false;
+   if(near(v.res,-p.k))out.msgs.push(`(−${p.k})² = ${K} und ${R(K)} = ${p.k}. Eine Wurzel ist nie negativ. Allgemein gilt ${R(X2)} = |x|.`);
+   else if(near(v.res,K))out.msgs.push(`(−${p.k})² = ${K} stimmt. Jetzt steht noch die Wurzel darüber: ${R(K)} = ${p.k}.`);
+   else out.msgs.push(`Probe: ${par(v.res)} · ${par(v.res)} = ${fmt(v.res*v.res)}, aber unter der Wurzel steht (−${p.k})² = ${K}.`);
+   return false;},
+ ans(p){return{res:String(p.k)};}};
+
+/* ---------- Teilweises Wurzelziehen ---------- */
+const SQF=[2,3,5,6,7,10,11,13,14,15];
+function radCheck(c,r,N,wc,ws,out){ // c√r soll gleich √N und vollständig vereinfacht = wc√ws sein
+  if(near(c,wc)&&near(r,ws))return true;out.marks.c=false;out.marks.r=false;
+  if(!Number.isInteger(r)||r<=0||!Number.isInteger(c)||c<=0){out.msgs.push(`Vor und unter der Wurzel stehen hier positive ganze Zahlen. ${R(N)} = ${cr(wc,ws)}.`);return false;}
+  if(c*c*r===N){const f=sqPart(r);out.marks.c=true;out.msgs.push(`${cr(c,r)} hat den richtigen Wert, ist aber noch nicht fertig: ${r} = ${f*f} · ${r/(f*f)}, daraus kannst du noch ${R(f*f)} = ${f} herausziehen.`);return false;}
+  if(c*r===N&&c>1){out.msgs.push(isSq(c)?`Du hast ${N} = ${c} · ${r} zerlegt – gut. Beim Herausziehen wird aus ${c} aber ${R(c)} = ${Math.sqrt(c)}, nicht ${c}.`:`Du hast ${N} = ${c} · ${r} zerlegt, aber ${c} ist keine Quadratzahl. Herausziehen kannst du nur Quadratzahlen: ${N} = ${wc*wc} · ${ws}, also ${R(N)} = ${cr(wc,ws)}.`);return false;}
+  out.msgs.push(`Probe: ${cr(c,r)} = ${R(c+'² · '+r)} = ${R(c*c*r)}, nicht ${R(N)}. Zerlege ${N} = ${wc*wc} · ${ws} mit der Quadratzahl ${wc*wc}.`);return false;}
+function genKS(prev,max=300,kmax=7){let k,s,t=0;do{k=ri(2,kmax);s=pick(SQF);}while((k*k*s>max||(prev&&k===prev.k&&s===prev.s))&&++t<80);return{k,s};}
+SK['z.basic']={topic:'ziehen',
+ gen(level,prev){return genKS(prev);},
+ view(p){const n=p.k*p.k*p.s;return{lead:'Ziehe die Wurzel teilweise. Unter der Wurzel soll keine Quadratzahl mehr als Faktor stecken.',task:R(n),
+   lines:[{parts:[R(n),' = ',{f:'c',label:'Faktor vor der Wurzel'},{f:'r',rad:true,label:'Zahl unter der Wurzel'}]}],
+   hint:`Suche die größte Quadratzahl, die in ${n} steckt (4, 9, 16, 25, 36, 49, …).`,
+   solution:[`${n} = ${p.k*p.k} · ${p.s}, und ${p.k*p.k} ist eine Quadratzahl.`,`${R(n)} = ${R(p.k*p.k)} · ${R(p.s)} = ${cr(p.k,p.s)}`]};},
+ check(p,v,out){return radCheck(v.c,v.r,p.k*p.k*p.s,p.k,p.s,out);},
+ ans(p){return{c:String(p.k),r:String(p.s)};}};
+SK['z.mult']={topic:'ziehen',
+ gen(level,prev){let o,m,t=0;do{o=genKS(null,200,6);m=ri(2,5);}while(prev&&o.k===prev.k&&o.s===prev.s&&m===prev.m&&++t<40);return{...o,m};},
+ view(p){const n=p.k*p.k*p.s;return{lead:'Ziehe die Wurzel teilweise und fasse mit dem Faktor davor zusammen.',task:p.m+R(n),
+   lines:[{parts:[p.m+R(n),' = ',{f:'c',label:'Faktor vor der Wurzel'},{f:'r',rad:true,label:'Zahl unter der Wurzel'}]}],
+   hint:`Vereinfache zuerst ${R(n)} und multipliziere dann mit ${p.m}.`,
+   solution:[`${R(n)} = ${R(p.k*p.k+' · '+p.s)} = ${cr(p.k,p.s)}`,`${p.m} · ${cr(p.k,p.s)} = ${cr(p.m*p.k,p.s)}`]};},
+ check(p,v,out){const n=p.k*p.k*p.s;if(near(v.c,p.k)&&near(v.r,p.s)){out.marks.c=false;out.marks.r=true;out.msgs.push(`${R(n)} = ${cr(p.k,p.s)} stimmt. Davor steht aber noch der Faktor ${p.m}: ${p.m} · ${p.k} = ${p.m*p.k}.`);return false;}
+   if(v.c>0&&Number.isInteger(v.r)&&v.c*v.c*v.r===n){out.marks.c=false;out.marks.r=true;out.msgs.push(`${R(n)} = ${cr(v.c,v.r)} – den Faktor ${p.m} davor hast du noch nicht eingerechnet.`);return false;}
+   return radCheck(v.c,v.r,p.m*p.m*n,p.m*p.k,p.s,out);},
+ ans(p){return{c:String(p.m*p.k),r:String(p.s)};}};
+SK['z.rev']={topic:'ziehen',
+ gen(level,prev){return genKS(prev,400,8);},
+ view(p){const N=p.k*p.k*p.s;return{lead:'Ziehe den Faktor unter die Wurzel. Schreibe als eine einzige Wurzel.',task:cr(p.k,p.s),
+   lines:[{parts:[cr(p.k,p.s),' = ',{f:'n',rad:true,label:'Zahl unter der Wurzel'}]}],
+   hint:`Schreibe ${p.k} als Wurzel: ${p.k} = ${R(p.k*p.k)}. Dann gilt ${R('a')} · ${R('b')} = ${R('a · b')}.`,
+   solution:[`${p.k} = ${R(p.k*p.k)}, weil ${p.k} · ${p.k} = ${p.k*p.k}.`,`${cr(p.k,p.s)} = ${R(p.k*p.k)} · ${R(p.s)} = ${R(p.k*p.k+' · '+p.s)} = ${R(N)}`]};},
+ check(p,v,out){const N=p.k*p.k*p.s;if(near(v.n,N))return true;out.marks.n=false;
+   if(near(v.n,p.k*p.s))out.msgs.push(`Beim Hineinziehen wird ${p.k} zu ${R(p.k*p.k)}. Du musst ${p.k} also quadrieren: ${p.k}² · ${p.s} = ${p.k*p.k} · ${p.s} = ${N}. Du hast ${p.k} · ${p.s} = ${p.k*p.s} gerechnet.`);
+   else out.msgs.push(`${cr(p.k,p.s)} = ${R(p.k+'² · '+p.s)} = ${R(N)}. Du hast ${fmt(v.n)} eingetragen.`);
+   return false;},
+ ans(p){return{n:String(p.k*p.k*p.s)};}};
+const AE=e=>pow('a',e);
+SK['z.var']={topic:'ziehen',
+ gen(level,prev){let s,e,t=0;do{s=ri(2,7);e=pick([3,3,5]);}while(prev&&s===prev.s&&e===prev.e&&++t<30);return{s,C:s*s,e};},
+ view(p){const h=(p.e-1)/2;return{lead:'Ziehe die Wurzel teilweise. Es gilt a > 0.',task:R(p.C+AE(p.e)),note:'Schreibe Potenzen als a² oder a^2. Den Faktor 1 brauchst du nicht zu schreiben.',
+   lines:[{parts:[R(p.C+AE(p.e)),' = ',{f:'o',mono:true,label:'Faktor vor der Wurzel'},{f:'u',mono:true,rad:true,label:'Term unter der Wurzel'}]}],
+   hint:`Zerlege ${AE(p.e)} = ${AE(p.e-1)} · a. Aus ${p.C} und ${AE(p.e-1)} lässt sich die Wurzel ziehen.`,
+   solution:[`${p.C}${AE(p.e)} = ${p.C} · ${AE(p.e-1)} · a`,`${R(p.C)} = ${p.s} und ${R(AE(p.e-1))} = ${AE(h)}, weil a > 0.`,`Ergebnis: ${p.s}${AE(h)}${R('a')}`]};},
+ check(p,v,out){const h=(p.e-1)/2,o=v.o,u=v.u;if(near(o.c,p.s)&&o.k===h&&near(u.c,1)&&u.k===1)return true;out.marks.o=false;out.marks.u=false;
+   if(o.c>0&&near(o.c*o.c*u.c,p.C)&&2*o.k+u.k===p.e&&Number.isInteger(u.c)){out.marks.o=true;out.msgs.push(`${monoH(o)}${R(monoH(u))} hat den richtigen Wert, ist aber noch nicht fertig: Unter der Wurzel steckt noch ein Quadrat, das du herausziehen kannst.`);return false;}
+   if(near(o.c,p.C))out.msgs.push(`Vor die Wurzel kommt ${R(p.C)} = ${p.s}, nicht ${p.C}.`);
+   else if(!near(o.c,p.s))out.msgs.push(`Probe: (${monoH(o)})² · ${monoH(u)} = ${monoH({c:o.c*o.c*u.c,k:2*o.k+u.k})}, nicht ${p.C}${AE(p.e)}.`);
+   if(o.k!==h||u.k!==1)out.msgs.push(`Für die Potenz gilt ${AE(p.e)} = ${AE(p.e-1)} · a und ${R(AE(p.e-1))} = ${AE(h)} (weil a > 0). Also bleibt unter der Wurzel nur a.`);
+   if(near(o.c,p.s)&&o.k===h)out.marks.o=true;
+   return false;},
+ ans(p){return{o:`${p.s}a${(p.e-1)/2>1?'^'+(p.e-1)/2:''}`,u:'a'};}};
+SK['z.varrev']={topic:'ziehen',
+ gen(level,prev){let k,t=0;do{k=ri(2,9);}while(prev&&k===prev.k&&++t<30);return{k};},
+ view(p){return{lead:'Ziehe den Faktor unter die Wurzel. Es gilt a > 0.',task:`${p.k}a${R('a')}`,note:'Schreibe Potenzen als a³ oder a^3.',
+   lines:[{parts:[`${p.k}a${R('a')} = `,{f:'n',mono:true,rad:true,label:'Term unter der Wurzel',w:true}]}],
+   hint:`Schreibe ${p.k}a als Wurzel: ${p.k}a = ${R('('+p.k+'a)²')} = ${R(p.k*p.k+X2.replace('x','a'))}.`,
+   solution:[`${p.k}a = ${R(p.k*p.k+AE(2))}, weil a > 0.`,`${p.k}a${R('a')} = ${R(p.k*p.k+AE(2)+' · a')} = ${R(p.k*p.k+AE(3))}`]};},
+ check(p,v,out){const n=v.n,K=p.k*p.k;if(near(n.c,K)&&n.k===3)return true;out.marks.n=false;
+   if(near(n.c,p.k))out.msgs.push(`Beim Hineinziehen wird der Faktor ${p.k} quadriert: ${p.k}² = ${K}.`);
+   if(n.k!==3)out.msgs.push(`Auch a wird quadriert: a = ${R(AE(2))}. Zusammen mit dem a unter der Wurzel ergibt das ${AE(2)} · a = ${AE(3)}.`);
+   if(!near(n.c,p.k)&&!near(n.c,K))out.msgs.push(`Probe: ${R(monoH(n))} müsste gleich ${R(K+AE(3))} sein.`);
+   return false;},
+ ans(p){return{n:`${p.k*p.k}a^3`};}};
+SK['z.abs']={topic:'ziehen',
+ gen(level,prev){let s,t=0;do{s=ri(2,9);}while(prev&&s===prev.s&&++t<30);return{s};},
+ view(p){const C=p.s*p.s;return{lead:'Vereinfache. x ist eine beliebige reelle Zahl – auch negativ.',task:R(C+X2),
+   lines:[{parts:[{f:'sel',kind:'choice',label:`${R(C+X2)} =`,opts:[{v:'x',h:p.s+'x'},{v:'abs',h:p.s+'|x|'},{v:'pm',h:'±'+p.s+'x'},{v:'neg',h:'−'+p.s+'x'}]}]}],
+   hint:`Setze einmal eine negative Zahl für x ein, zum Beispiel x = −2. Was kommt links heraus, was bei den Antworten?`,
+   solution:[`${R(C+X2)} = ${R(C)} · ${R(X2)} = ${p.s} · |x|`,`Denn ${R(X2)} = |x|: Für x = −2 ist ${R('(−2)²')} = ${R(4)} = 2 = |−2|.`]};},
+ check(p,v,out){if(v.sel==='abs')return true;out.marks.sel=false;const C=p.s*p.s;
+   if(v.sel==='x')out.msgs.push(`Teste x = −2: ${p.s} · (−2) = ${-2*p.s}, aber ${R(C+' · (−2)²')} = ${R(4*C)} = ${2*p.s}. Für negative x passt ${p.s}x nicht. Richtig ist ${p.s}|x|.`);
+   else if(v.sel==='pm')out.msgs.push('Eine Wurzel hat genau einen Wert und ist nie negativ. Das ± gehört zu Gleichungen mit zwei Lösungen.');
+   else out.msgs.push(`Teste x = 2: −${p.s} · 2 = ${-2*p.s} wäre negativ – eine Wurzel ist aber nie negativ. Richtig ist ${p.s}|x|.`);
+   return false;},
+ ans(){return{sel:'abs'};}};
+
+/* ---------- Wurzelterme zusammenfassen ---------- */
+const RSQF=[2,3,5,6,7,10,11];
+SK['t.like']={topic:'terme',
+ gen(level,prev){let r,cs,S,t=0;do{r=pick(RSQF);const n=Math.random()<.35?3:2;cs=[];for(let i=0;i<n;i++)cs.push((i>0&&Math.random()<.35?-1:1)*ri(1,9));S=cs.reduce((a,b)=>a+b,0);}while((Math.abs(S)<2||cs[0]<0||(prev&&r===prev.r&&S===prev.S))&&++t<80);return{r,cs,S};},
+ expr(p){return p.cs.map((c,i)=>term(c,R(p.r),i===0)).join('');},
+ view(p){return{lead:'Fasse zusammen.',task:this.expr(p),
+   lines:[{parts:[this.expr(p),' = ',{f:'c',label:'Faktor vor der Wurzel'},{f:'r',rad:true,label:'Zahl unter der Wurzel'}]}],
+   hint:`Alle Summanden enthalten ${R(p.r)}. Rechne wie mit gleichen Dingen: 2 Äpfel + 3 Äpfel = 5 Äpfel.`,
+   solution:[`Alle Summanden enthalten ${R(p.r)}, also werden nur die Faktoren davor verrechnet: ${p.cs.map((c,i)=>i===0?fmt(c):(c<0?' − '+(-c):' + '+c)).join('')} = ${p.S}.`,`Ergebnis: ${cr(p.S,p.r)}`]};},
+ check(p,v,out){const cOk=near(v.c,p.S),rOk=near(v.r,p.r);if(cOk&&rOk)return true;out.marks.c=cOk;out.marks.r=rOk;
+   if(!rOk){const sumR=p.cs.reduce((a,c)=>a+Math.sign(c)*p.r,0);if(near(v.r,p.r*p.cs.length)||near(v.r,sumR))out.msgs.push(`Unter der Wurzel wird nicht addiert: ${R(p.r)} + ${R(p.r)} ist nicht ${R(2*p.r)}. ${R(p.r)} bleibt stehen – so wie bei 2 Äpfeln + 3 Äpfeln die Äpfel bleiben.`);
+     else out.msgs.push(`Die Wurzel ${R(p.r)} bleibt beim Zusammenfassen unverändert stehen.`);}
+   if(!cOk)out.msgs.push(`Rechne nur die Faktoren vor der Wurzel: ${p.cs.map((c,i)=>i===0?fmt(c):(c<0?' − '+(-c):' + '+c)).join('')} = ${p.S}. Du hast ${fmt(v.c)} eingetragen.`);
+   return false;},
+ ans(p){return{c:String(p.S),r:String(p.r)};}};
+SK['t.simp']={topic:'terme',
+ gen(level,prev){let r,k,m,sg,two,S,t=0;do{r=pick([2,3,5,6,7]);k=ri(2,6);m=ri(1,6);sg=Math.random()<.5?-1:1;two=Math.random()<.5;S=k+sg*m;}while((Math.abs(S)<2||k*k*r>300||(prev&&r===prev.r&&k===prev.k&&m===prev.m))&&++t<80);return{r,k,m,sg,two,S};},
+ expr(p){const t2=p.two?R(p.m*p.m*p.r):(p.m===1?'':p.m)+R(p.r);return`${R(p.k*p.k*p.r)} ${p.sg<0?'−':'+'} ${p.two&&p.m===1?R(p.r):t2}`;},
+ view(p){const n1=p.k*p.k*p.r;return{lead:'Vereinfache zuerst, dann fasse zusammen.',task:this.expr(p),
+   lines:[{parts:[`${R(n1)} = `,{f:'i',label:'Faktor nach dem Vereinfachen'},R(p.r)]},{parts:[this.expr(p),' = ',{f:'c',label:'Faktor vor der Wurzel'},{f:'r',rad:true,label:'Zahl unter der Wurzel'}]}],
+   hint:`Ziehe aus ${R(n1)} die Wurzel teilweise: Welche Quadratzahl steckt in ${n1}? Danach haben alle Summanden die gleiche Wurzel.`,
+   solution:[`${R(n1)} = ${R(p.k*p.k+' · '+p.r)} = ${cr(p.k,p.r)}`+(p.two&&p.m>1?` und ${R(p.m*p.m*p.r)} = ${cr(p.m,p.r)}`:'')+'.',`Jetzt haben beide Summanden ${R(p.r)}: ${p.k} ${p.sg<0?'−':'+'} ${p.m} = ${p.S}.`,`Ergebnis: ${cr(p.S,p.r)}`]};},
+ check(p,v,out){const n1=p.k*p.k*p.r;let ok=true;
+   if(!near(v.i,p.k)){ok=false;out.marks.i=false;out.msgs.push(near(v.i,p.k*p.k)?`${R(p.k*p.k)} = ${p.k}, nicht ${p.k*p.k}: Aus der Quadratzahl wird beim Herausziehen ihre Wurzel.`:`${n1} = ${p.k*p.k} · ${p.r}, also ${R(n1)} = ${cr(p.k,p.r)}. Du hast ${fmt(v.i)} eingetragen.`);}else out.marks.i=true;
+   const cOk=near(v.c,p.S),rOk=near(v.r,p.r);out.marks.c=cOk;out.marks.r=rOk;
+   if(!rOk){ok=false;const n2=p.m*p.m*p.r;if(near(v.r,n1+p.sg*n2)||near(v.r,n1+p.sg*p.r))out.msgs.push(`Unter der Wurzel wird nicht addiert oder subtrahiert: ${this.expr(p)} ist nicht ${R(fmt(v.r))}. Vereinfache zuerst, dann rechne nur mit den Faktoren vor ${R(p.r)}.`);
+     else out.msgs.push(`Nach dem Vereinfachen steht in beiden Summanden ${R(p.r)} – diese Wurzel bleibt stehen.`);}
+   if(!cOk){ok=false;out.msgs.push(`Rechne die Faktoren vor ${R(p.r)}: ${p.k} ${p.sg<0?'−':'+'} ${p.m} = ${p.S}. Du hast ${fmt(v.c)} eingetragen.`);}
+   return ok;},
+ ans(p){return{i:String(p.k),c:String(p.S),r:String(p.r)};}};
+SK['t.mixed']={topic:'terme',
+ gen(level,prev){let s,r,m,n,sm,sn,C,t=0;do{s=ri(2,9);r=pick([2,3,5,6,7]);m=ri(2,5);n=ri(1,8);sm=Math.random()<.6?-1:1;sn=Math.random()<.7?1:-1;C=sm*m+sn*n;}while((Math.abs(C)<2||m*m*r>200||(prev&&s===prev.s&&r===prev.r&&m===prev.m))&&++t<80);return{s,r,m,n,sm,sn,C};},
+ expr(p){return`${R(p.s*p.s)} ${p.sm<0?'−':'+'} ${R(p.m*p.m*p.r)} ${p.sn<0?'−':'+'} ${p.n===1?'':p.n}${R(p.r)}`;},
+ view(p){return{lead:'Fasse so weit wie möglich zusammen.',task:this.expr(p),
+   lines:[{parts:[this.expr(p),' = ',{f:'z',label:'Zahl ohne Wurzel'},' + ',{f:'c',label:'Faktor vor '+R(p.r)+' (mit Vorzeichen)'},R(p.r)]}],
+   hint:'Vereinfache jeden Summanden einzeln. Zusammenfassen kannst du nur Summanden mit derselben Wurzel – eine Zahl ohne Wurzel bleibt für sich.',
+   solution:[`${R(p.s*p.s)} = ${p.s}: eine Zahl ohne Wurzel, sie bleibt allein stehen.`,`${R(p.m*p.m*p.r)} = ${R(p.m*p.m+' · '+p.r)} = ${cr(p.m,p.r)}.`,`${cr(p.m,p.r)} und ${p.n===1?'':p.n}${R(p.r)} enthalten beide ${R(p.r)}, also lassen sie sich zusammenfassen: ${fmt(p.sm*p.m)} ${p.sn<0?'−':'+'} ${p.n} = ${fmt(p.C)}.`,`Ergebnis: ${p.s}${term(p.C,R(p.r),false)}`]};},
+ check(p,v,out){const zOk=near(v.z,p.s),cOk=near(v.c,p.C);if(zOk&&cOk)return true;out.marks.z=zOk;out.marks.c=cOk;
+   if(!zOk)out.msgs.push(near(v.z,p.s*p.s)?`${R(p.s*p.s)} = ${p.s}, weil ${p.s} · ${p.s} = ${p.s*p.s}. Die Wurzel fehlt bei deiner Zahl noch.`:`Der einzige Summand ohne Wurzel ist ${R(p.s*p.s)} = ${p.s}. Du hast ${fmt(v.z)} eingetragen.`);
+   if(!cOk){if(near(v.c,p.sn*p.n+p.sm*p.m*p.m))out.msgs.push(`${R(p.m*p.m*p.r)} = ${cr(p.m,p.r)}, nicht ${cr(p.m*p.m,p.r)}: Aus ${p.m*p.m} wird beim Herausziehen ${R(p.m*p.m)} = ${p.m}.`);
+     else out.msgs.push(`Vereinfache ${R(p.m*p.m*p.r)} = ${cr(p.m,p.r)} und rechne dann die Faktoren vor ${R(p.r)}: ${fmt(p.sm*p.m)} ${p.sn<0?'−':'+'} ${p.n} = ${fmt(p.C)}. Du hast ${fmt(v.c)} eingetragen.`);}
+   return false;},
+ ans(p){return{z:String(p.s),c:fmt(p.C).replace('−','-')};}};
+
+const PLAN={
+ mengen:[['m.class'],['m.class','m.class','m.per'],['m.proof','m.proof','m.class','m.per']],
+ gleichungen:[['g.basic'],['g.lin'],['g.shift','g.shift','g.basic','g.lin']],
+ gesetze:[['w.frac','w.def'],['w.prod','w.quot'],['w.combo','w.combo','w.abs','w.quot']],
+ ziehen:[['z.basic'],['z.mult','z.rev'],['z.var','z.var','z.abs','z.varrev','z.rev']],
+ terme:[['t.like'],['t.simp'],['t.mixed','t.mixed','t.simp']]};
+
+/* ================= Zustand & Speicher ================= */
+const KEY='wurzelwerk-v1';
+let storeOk=true,storeMsg='';
+const APP_VERSION='1.2',DATA_VERSION=2;
+const CHANGES={'1.2':['Läuft jetzt auch offline als eigene App auf dem Home-Bildschirm','Updates kommen automatisch, sobald das iPad online ist – der Lernstand bleibt'],'1.1':['Sterne, Abzeichen und Tagesserie','Belohnungen, die deine Eltern festlegen','Fächerauswahl – neue Fächer und Themen kommen per Update dazu','Datensicherung im Elternbereich']};
+function freshRewards(){return{stars:0,total:0,indepTotal:0,stumblesDone:0,log:[],badges:{},streak:{count:0,last:null,best:0},dailyBonus:null,goals:[],redeemed:[]};}
+function fresh(){return{v:DATA_VERSION,appVersion:APP_VERSION,subject:SUBJECTS[0].id,seq:0,counter:0,topics:Object.fromEntries(ALL_TOPICS.map(t=>[t.id,{level:0,streak:0}])),stumbles:[],daily:{date:today(),ids:[]},current:null,parked:{},pending:null,mode:'topic',lastMode:'topic',topic:null,strokes:{},strokeOrder:[],rewards:freshRewards(),parent:null,updateInfo:null};}
+/* Jede Migration hebt den Datenstand um genau eine Version an und übernimmt alles Vorhandene. */
+const MIGRATIONS={
+ 1:s=>{s.subject='mathe';s.rewards=freshRewards();s.parent=null;
+   const R=s.rewards;let start=0;for(const t of Object.values(s.topics||{}))start+=5*(t.level||0);
+   const done=(s.stumbles||[]).filter(x=>x.done).length;R.stumblesDone=done;start+=done;
+   const n=s.daily&&s.daily.date===today()?s.daily.ids.length:0;R.indepTotal=n;start+=n;
+   if(start){R.stars=R.total=start;R.log.push({d:Date.now(),n:start,why:'Startguthaben aus deinem bisherigen Lernstand'});}
+   s.v=2;return s;}};
+function migrate(s){if(!s.v)s.v=1;let guard=0;while(s.v<DATA_VERSION&&MIGRATIONS[s.v]&&guard++<50)s=MIGRATIONS[s.v](s);return normalize(s);}
+function normalize(s){const f=fresh();for(const k of Object.keys(f))if(s[k]===undefined)s[k]=f[k];
+  const r=freshRewards();for(const k of Object.keys(r))if(s.rewards[k]===undefined)s.rewards[k]=r[k];
+  for(const t of ALL_TOPICS)if(!s.topics[t.id])s.topics[t.id]={level:0,streak:0};
+  const known=i=>i&&SK[i.skill]&&s.topics[i.topic];
+  if(s.current&&!known(s.current))s.current=null;
+  for(const k of Object.keys(s.parked||{}))if(!known(s.parked[k]))delete s.parked[k];
+  s.stumbles=(s.stumbles||[]).filter(x=>SK[x.skill]);
+  if(s.pending&&!SK[s.pending.skill])s.pending=null;
+  if(!SUBJECT[s.subject])s.subject=SUBJECTS[0].id;
+  return s;}
+function load(){let raw=null,s=null;
+  try{raw=localStorage.getItem(KEY);localStorage.setItem(KEY+'-t','1');localStorage.removeItem(KEY+'-t');}
+  catch(e){storeOk=false;storeMsg='Dieses Gerät erlaubt gerade kein Speichern (z. B. im privaten Modus). Du kannst trotzdem üben – dein Fortschritt geht aber beim Schließen verloren.';}
+  if(raw){try{s=JSON.parse(raw);}catch(e){s=null;try{localStorage.setItem(KEY+'-defekt',raw);}catch(_){}}}
+  if(!s||typeof s!=='object'||!s.topics)return fresh();
+  const oldV=s.v||1,oldApp=s.appVersion||'1.0';
+  if(oldV<DATA_VERSION){try{localStorage.setItem(KEY+'-vor-update-v'+oldV,raw);}catch(e){}}
+  s=migrate(s);
+  if(oldApp!==APP_VERSION){s.updateInfo={from:oldApp,to:APP_VERSION};s.appVersion=APP_VERSION;}
+  return s;}
+let state=load();
+let saveTimer=null;
+function save(){clearTimeout(saveTimer);saveTimer=null;
+  let json;try{json=JSON.stringify(state);}catch(e){return;}
+  for(let attempt=0;attempt<3;attempt++){try{localStorage.setItem(KEY,json);if(!storeOk){storeOk=true;storeMsg='';}showStore();return;}
+    catch(e){if(!pruneStrokes(attempt===0?10:2))break;json=JSON.stringify(state);}}
+  storeOk=false;storeMsg='Speichern ist gerade nicht möglich (Speicher voll oder gesperrt). Du kannst weiterüben, aber der neueste Stand bleibt nur, solange diese Seite offen ist.';showStore();}
+function saveSoon(){clearTimeout(saveTimer);saveTimer=setTimeout(save,300);}
+function pruneStrokes(keep){const cur=state.current&&state.current.iid;const parked=new Set(Object.values(state.parked||{}).map(i=>i.iid));
+  const order=state.strokeOrder.filter(id=>state.strokes[id]);const drop=order.slice(0,Math.max(0,order.length-keep)).filter(id=>id!==cur&&!parked.has(id));
+  if(!drop.length)return false;for(const id of drop)delete state.strokes[id];state.strokeOrder=state.strokeOrder.filter(id=>state.strokes[id]);return true;}
+function showStore(){const b=$('#storeWarn');if(!b)return;b.hidden=storeOk;b.textContent=storeOk?'':storeMsg;}
+
+/* ================= Belohnungen ================= */
+const BADGES=[
+ {id:'erste',t:'Erster Treffer',d:'Die erste Aufgabe selbstständig gelöst',ok:(R)=>R.indepTotal>=1},
+ {id:'zehn',t:'Zehnerpack',d:'10 Aufgaben selbstständig gelöst',ok:(R)=>R.indepTotal>=10},
+ {id:'fuenfzig',t:'Fünfzig',d:'50 Aufgaben selbstständig gelöst',ok:(R)=>R.indepTotal>=50},
+ {id:'hundert',t:'Hundert',d:'100 Aufgaben selbstständig gelöst',ok:(R)=>R.indepTotal>=100},
+ {id:'tagesziel',t:'Tagesziel',d:'Zum ersten Mal 5 Aufgaben an einem Tag',ok:(R)=>R.streak.best>=1},
+ {id:'serie3',t:'Dranbleiber',d:'3 Tage hintereinander das Tagesziel',ok:(R)=>R.streak.best>=3},
+ {id:'serie7',t:'Wochenserie',d:'7 Tage hintereinander das Tagesziel',ok:(R)=>R.streak.best>=7},
+ {id:'stolper1',t:'Stolperstein weg',d:'Eine Stolperstelle erledigt',ok:(R)=>R.stumblesDone>=1},
+ {id:'stolper10',t:'Aufräumer',d:'10 Stolperstellen erledigt',ok:(R)=>R.stumblesDone>=10},
+ {id:'stufe2',t:'Aufsteiger',d:'In einem Thema Stufe „Anwenden“ erreicht',ok:(R,s)=>Object.values(s.topics).some(t=>t.level>=1)},
+ {id:'stufe3',t:'Kombinierer',d:'In einem Thema Stufe „Kombinieren“ erreicht',ok:(R,s)=>Object.values(s.topics).some(t=>t.level>=2)},
+ {id:'matheprofi',t:'Mathe-Profi',d:'Alle Mathe-Themen auf Stufe „Kombinieren“',ok:(R,s)=>TOPICS.every(t=>s.topics[t.id]&&s.topics[t.id].level>=2)}];
+const STAR=(n=20)=>`<svg class="star" width="${n}" height="${n}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z" fill="currentColor"/></svg>`;
+checkBadges(null);
+function yesterday(){const d=new Date();d.setDate(d.getDate()-1);return today(d);}
+function streakNow(){const st=state.rewards.streak;return st.last===today()||st.last===yesterday()?st.count:0;}
+function grant(n,why,inst){const R=state.rewards;R.stars+=n;R.total+=n;R.log.push({d:Date.now(),n,why});if(R.log.length>300)R.log=R.log.slice(-300);if(inst)inst.stars=(inst.stars||0)+n;}
+function checkBadges(inst,s=state){const R=s.rewards;for(const b of BADGES)if(!R.badges[b.id]&&b.ok(R,s)){R.badges[b.id]=today();if(inst)inst.events.push(`Neues Abzeichen: ${b.t}`);}}
+function rewardAfter(inst,leveled){const R=state.rewards;
+  if(inst.indep){R.indepTotal++;grant(1,'Aufgabe selbstständig gelöst',inst);
+    if(inst.kind==='review'){R.stumblesDone++;grant(1,'Stolperstelle erledigt',inst);}
+    if(dailyCount()>=5&&R.dailyBonus!==today()){R.dailyBonus=today();const st=R.streak;
+      st.count=st.last===yesterday()?st.count+1:st.last===today()?st.count:1;st.last=today();st.best=Math.max(st.best,st.count);grant(3,'Tagesziel erreicht',inst);}}
+  if(leveled)grant(5,'Neue Stufe erreicht',inst);
+  checkBadges(inst);}
+
+/* ================= Lernweg ================= */
+function dailyCount(){return state.daily.date===today()?state.daily.ids.length:0;}
+function award(iid){const d=today();if(state.daily.date!==d)state.daily={date:d,ids:[]};if(!state.daily.ids.includes(iid))state.daily.ids.push(iid);}
+function newInst(topic,level,skill,params,kind,extra={}){state.seq++;return{iid:'a'+state.seq+'-'+Date.now().toString(36),topic,level,skill,params,kind,vals:{},hint:false,status:'open',attempts:0,marks:{},msgs:[],...extra};}
+function openStumbles(){return state.stumbles.filter(s=>!s.done);}
+function dueStumbles(){return openStumbles().filter(s=>state.counter>=s.dueAt);}
+function makeTask(topic){
+  if(state.mode==='review'){
+    if(state.pending){const pd=state.pending;state.pending=null;return newInst(pd.topic,pd.level,pd.skill,SK[pd.skill].gen(pd.level,pd.params),'followup');}
+    const list=openStumbles();if(!list.length)return null;const lastId=state.current&&state.current.stumbleId;
+    const s=list.find(x=>x.id!==lastId)||list[0];return newInst(s.topic,s.level,s.skill,s.params,'review',{stumbleId:s.id});}
+  if(state.pending&&state.pending.topic===topic){const pd=state.pending;state.pending=null;return newInst(pd.topic,pd.level,pd.skill,SK[pd.skill].gen(pd.level,pd.params),'followup');}
+  const due=dueStumbles();if(due.length){const s=due.find(x=>x.topic===topic)||due[0];return newInst(s.topic,s.level,s.skill,s.params,'review',{stumbleId:s.id});}
+  const T=state.topics[topic],plan=PLAN[topic][T.level];let skill=pick(plan);
+  const last=state.current;if(last&&last.topic===topic&&last.skill===skill&&plan.length>1&&Math.random()<.5)skill=pick(plan.filter(s=>s!==skill))||skill;
+  const prevSame=last&&last.skill===skill?last.params:null;let params,t=0;
+  do{params=SK[skill].gen(T.level,null);}while(prevSame&&JSON.stringify(params)===JSON.stringify(prevSame)&&++t<20);
+  return newInst(topic,T.level,skill,params,'regular');}
+function slotOf(){return state.lastMode==='review'?'_review':state.topic;}
+function enter(slot){const cur=state.current;
+  if(!(cur&&cur.status==='open'&&slotOf()===slot)){
+    if(cur&&cur.status==='open'&&slotOf())state.parked[slotOf()]=cur;
+    state.mode=slot==='_review'?'review':'topic';if(slot!=='_review')state.topic=slot;
+    const pk=state.parked[slot];delete state.parked[slot];
+    state.current=pk&&pk.status==='open'?pk:makeTask(slot==='_review'?null:slot);}
+  state.mode=slot==='_review'?'review':'topic';if(slot!=='_review')state.topic=slot;
+  state.lastMode=state.mode;save();go('ueben');}
+const startTopic=t=>enter(t),startReview=()=>enter('_review');
+function nextTask(){const cur=state.current;const topic=state.topic||(cur&&cur.topic);
+  const t=makeTask(topic);state.current=t;save();renderTask();window.scrollTo({top:0});}
+function addStumble(inst){if(openStumbles().some(s=>s.skill===inst.skill))return;
+  state.stumbles.push({id:'s'+(++state.seq),topic:inst.topic,level:inst.level,skill:inst.skill,params:inst.params,dueAt:state.counter+2,created:Date.now(),done:false,tries:0});}
+
+let busy=false;
+function evaluate(){const inst=state.current;if(!inst||inst.status!=='open'||busy)return;busy=true;
+  try{
+  const view=getView(inst);const pre=precheck(view,inst.vals);
+  if(pre.problems.length){inst.marks=pre.marks;inst.notice=pre.problems.join(' ');paintMarks(inst);$('#notice').innerHTML=inst.notice;saveSoon();return;}
+  inst.notice='';const out={marks:{},msgs:[]};let ok=false;
+  try{ok=!!SK[inst.skill].check(inst.params,pre.pv,out,inst.vals);}catch(e){console.error(e);out.msgs.push('Beim Prüfen ist ein Fehler aufgetreten.');}
+  inst.attempts++;inst.marks=out.marks;inst.msgs=out.msgs;inst.status=ok?'right':'wrong';
+  const indep=ok&&inst.attempts===1&&!inst.hint;inst.indep=indep;state.counter++;inst.doneAt=state.counter;inst.events=[];
+  const T=state.topics[inst.topic];let leveled=false;
+  if(indep){award(inst.iid);
+    if(inst.kind==='review'){const s=state.stumbles.find(x=>x.id===inst.stumbleId);if(s){s.done=true;s.doneAt=Date.now();}inst.events.push('Stolperstelle erledigt – das sitzt jetzt.');}
+    else if(inst.level===T.level){T.streak++;if(T.level<2&&T.streak>=3){T.level++;T.streak=0;leveled=true;inst.events.push(`Neue Stufe in ${TOPIC[inst.topic].name}: ${LEVELS[T.level]}!`);}}
+  }else{
+    if(inst.kind==='review'){const s=state.stumbles.find(x=>x.id===inst.stumbleId);if(s){s.dueAt=state.counter+2;s.tries++;}}
+    else addStumble(inst);
+    state.pending={topic:inst.topic,level:inst.level,skill:inst.skill,params:inst.params};}
+  if(indep&&dailyCount()===5)inst.events.push('Tagesziel geschafft: 5 Aufgaben selbstständig gelöst!');
+  rewardAfter(inst,leveled);
+  save();renderResult(inst);renderGoal();
+  }finally{busy=false;}}
+
+/* ================= Darstellung ================= */
+const viewCache=new Map();
+function getView(inst){if(!viewCache.has(inst.iid))viewCache.set(inst.iid,SK[inst.skill].view(inst.params));return viewCache.get(inst.iid);}
+function fieldsOf(view){const fs=[];view.lines.forEach((ln,li)=>ln.parts.forEach(pt=>{if(typeof pt!=='object')return;if(pt.frac){fs.push({f:pt.frac[0],label:pt.labels[0],li});fs.push({f:pt.frac[1],label:pt.labels[1],li});}else fs.push({...pt,li});}));return fs;}
+function lineVisible(view,li,vals){const ln=view.lines[li];return!ln.show||ln.show(vals);}
+function precheck(view,vals){const pv={},marks={},problems=[];const empties=[],bads=[];
+  for(const f of fieldsOf(view)){if(!lineVisible(view,f.li,vals))continue;const raw=vals[f.f];
+    if(f.kind==='choice'){if(raw==null){empties.push(f.label);marks[f.f]='miss';}else pv[f.f]=raw;continue;}
+    if(f.kind==='multi'){if(!raw||!raw.length){empties.push(f.label);marks[f.f]='miss';}else pv[f.f]=raw;continue;}
+    const r=f.mono?parseMono(raw):parseNum(raw);
+    if(r.empty){empties.push(f.label);marks[f.f]='miss';}
+    else if(r.bad){bads.push(r.why?`${r.why}`:`„${esc(raw)}“ (${f.label})`);marks[f.f]='miss';}
+    else pv[f.f]=r.value;}
+  if(empties.length)problems.push(`Bitte noch ausfüllen: ${empties.map(l=>esc(String(l).replace(/<[^>]+>/g,''))).join(', ')}.`);
+  if(bads.length)problems.push(`Das kann ich nicht lesen: ${bads.join(', ')}. Schreib z. B. −3, 0,5 oder 3/4${fieldsOf(view).some(f=>f.mono)?' bzw. 4a² oder a^3':''}.`);
+  if(problems.length)problems.push('Das zählt nicht als Fehler.');
+  return{pv,marks,problems};}
+function recText(f,raw){if(raw==null||!String(raw).trim())return'';const r=f.mono?parseMono(raw):parseNum(raw);if(r.bad)return'nicht lesbar';return'erkannt: '+(f.mono?monoH(r.value).replace(/<sup>(\d)<\/sup>/g,(m,d)=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]):fmt(r.value));}
+function inputHtml(f,inst){const v=inst.vals[f.f]??'';const dis=inst.status!=='open';
+  return`<label class="fld${f.w?' w':''}${f.rad?' radin':''}" data-fld="${f.f}"><span class="fl">${f.label}</span><span class="rbox">${f.rad?'<span class="rsym" aria-hidden="true">√</span>':''}<input type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" data-f="${f.f}" aria-label="${esc(f.label.replace(/<[^>]+>/g,''))}" value="${esc(v)}"${dis?' readonly':''}></span><span class="rec" data-rec="${f.f}">${esc(recText(f,v))}</span></label>`;}
+function partHtml(pt,inst){if(typeof pt!=='object')return`<span>${pt}</span>`;
+  if(pt.frac)return F(inputHtml({f:pt.frac[0],label:pt.labels[0]},inst),inputHtml({f:pt.frac[1],label:pt.labels[1]},inst));
+  if(pt.kind==='choice'||pt.kind==='multi'){const sel=inst.vals[pt.f];const isOn=v=>pt.kind==='multi'?(sel||[]).includes(v):sel===v;
+    return`<div class="choice" data-fld="${pt.f}" role="group" aria-label="${esc(pt.label.replace(/<[^>]+>/g,''))}"><div class="q">${pt.label}</div><div class="opts${pt.long?' long':''}">${pt.opts.map(o=>`<button type="button" class="opt" data-f="${pt.f}" data-v="${esc(o.v)}" data-multi="${pt.kind==='multi'?1:0}" aria-pressed="${isOn(o.v)}"${inst.status!=='open'?' disabled':''}><span class="oh">${o.h}</span>${o.sub?`<span class="os">${o.sub}</span>`:''}</button>`).join('')}</div></div>`;}
+  return inputHtml(pt,inst);}
+function paintMarks(inst){for(const el of $$('[data-fld]')){const m=inst.marks[el.dataset.fld];el.classList.toggle('ok',m===true);el.classList.toggle('bad',m===false);el.classList.toggle('miss',m==='miss');}}
+function updateLines(inst){const view=getView(inst);$$('.line').forEach((el,i)=>{el.hidden=!lineVisible(view,i,inst.vals);});}
+
+function renderGoal(){const n=Math.min(dailyCount(),5);$('#goalMini').innerHTML=`${ring(n,26,4)}<span><span class="hidesm">Heute </span>${dailyCount()}/5</span>`;$('#starNav').innerHTML=`${STAR(22)}<span id="starCount">${state.rewards.stars}</span>`;
+  const h=location.hash.slice(1);$('#starNav').classList.toggle('on',h==='belohnungen');$('#parentNav').classList.toggle('on',h==='eltern');}
+function ring(n,size,w){const r=(size-w)/2,c=2*Math.PI*r,f=Math.min(n,5)/5;return`<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="currentColor" stroke-opacity=".28" stroke-width="${w}"/><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${c*f} ${c}" transform="rotate(-90 ${size/2} ${size/2})"/></svg>`;}
+
+function renderHome(){const app=$('#app');const n=dailyCount(),open=openStumbles().length,due=dueStumbles().length;const cur=state.current;
+  const resume=cur&&cur.status==='open'?`<div class="resume"><div><b>Angefangene Aufgabe</b><br><span class="muted">${cur.kind==='review'?'Stolperstelle':TOPIC[cur.topic].name} · deine Eingaben und Notizen sind gespeichert</span></div><button class="btn primary" data-act="resume">Weiter</button></div>`:'';
+  const sub=SUBJECT[state.subject]||SUBJECTS[0];const up=state.updateInfo;
+  const upHtml=up?`<div class="update" role="status"><div><b>Update installiert: Version ${esc(up.to)}</b><br>Dein Lernstand, deine Sterne und Notizen sind vollständig übernommen.${(CHANGES[up.to]||[]).length?`<ul>${CHANGES[up.to].map(c=>`<li>${c}</li>`).join('')}</ul>`:''}</div><button class="btn" data-act="dismissUpdate">Alles klar</button></div>`:'';
+  app.innerHTML=`${upHtml}${resume}<div class="subjects" role="tablist" aria-label="Fach">${SUBJECTS.map(x=>`<button role="tab" class="subj" aria-selected="${x.id===sub.id}" data-act="subject" data-subject="${x.id}">${x.name}</button>`).join('')}<span class="muted subnote">Neue Fächer und Themen kommen per Update dazu – dein Lernstand bleibt erhalten.</span></div>
+   <section class="hero"><div><h1>${sub.title}</h1>
+   <ol class="howto"><li>Wähle ein Thema. Jede Aufgabe kommt einzeln.</li><li>Rechne mit dem Pencil auf der karierten Fläche, trage das Ergebnis in die Felder ein und tippe auf <b>Prüfen</b>.</li><li>Bei einem Fehler bekommst du eine Erklärung und eine ähnliche Aufgabe. Stolperstellen kommen später noch einmal.</li></ol></div>
+   <div class="goalcard" style="color:var(--blue)">${ring(n,96,11)}<div class="ringtxt"><b>${n} von 5</b>Tagesziel: 5 Aufgaben selbstständig lösen – beim ersten Prüfen richtig, ohne Tipp.</div></div></section>
+   <div class="topics">${sub.topics.map(t=>{const T=state.topics[t.id];const pct=Math.round(T.streak/3*100);
+     return`<button class="tcard" data-act="topic" data-topic="${t.id}"><span class="tn">${t.name}</span><span class="ex">${t.ex}</span>
+     <span class="meta"><span class="pips">${[0,1,2].map(i=>`<span class="pip${i<T.level?' on':i===T.level?(T.level===2?' on':' cur'):''}" style="--p:${pct}%"></span>`).join('')}</span>
+     Stufe ${T.level+1}: ${LEVELS[T.level]} · ${T.level<2?`${T.streak} von 3 bis „${LEVELS[T.level+1]}“`:'Vertiefung'}</span></button>`;}).join('')}</div>
+   <div class="row"><button class="btn" data-act="review"${open?'':' disabled'}>Stolperstellen üben (${open})</button><span class="muted">${open?(due?`${due} davon ist jetzt wieder dran.`:'Sie kommen nach zwei weiteren Aufgaben automatisch wieder.'):'Noch keine Stolperstellen – prima.'}</span></div>
+   <p class="legal">Alles bleibt auf diesem Gerät gespeichert, ohne Anmeldung. Tipp: Über „Teilen“ → „Zum Home-Bildschirm“ bekommst du ein eigenes Symbol. Version ${APP_VERSION}.</p>`;}
+
+function renderTask(){const inst=state.current;const app=$('#app');
+  if(!inst){app.innerHTML=`<div class="done"><h1>Alle Stolperstellen erledigt</h1><p>Stark! Es gibt gerade nichts zu wiederholen.</p><button class="btn primary" data-act="home">Zur Übersicht</button></div>`;return;}
+  const view=getView(inst);const T=TOPIC[inst.topic];
+  const kindTag=inst.kind==='review'?'<span class="tag rev">Stolperstelle – Wiederholung</span>':inst.kind==='followup'?'<span class="tag">Ähnliche Aufgabe</span>':'';
+  app.innerHTML=`<nav class="crumbs"><a class="back" href="#start">← Übersicht</a><span class="tag">${T.name}</span><span class="tag">Stufe ${inst.level+1} · ${LEVELS[inst.level]}</span>${kindTag}</nav>
+  <div class="taskgrid"><div class="col">
+   <section class="sheet" aria-label="Aufgabe"><p class="lead">${view.lead}</p><div class="task"><span class="pad">${view.task}</span></div>${view.note?`<p class="note">${view.note}</p>`:''}</section>
+   <section class="answer" style="margin-top:18px" aria-labelledby="ansH"><h2 id="ansH">Deine Antwort <small>wird bewertet</small></h2>
+    <div class="lines">${view.lines.map((ln,i)=>`<div class="line" data-li="${i}"${lineVisible(view,i,inst.vals)?'':' hidden'}>${ln.parts.map(pt=>partHtml(pt,inst)).join('')}</div>`).join('')}</div>
+    <p class="inhelp">Tippe in ein Feld und schreib mit dem Pencil hinein („Kritzeln“) oder nutze die Tastatur. Unter jedem Feld steht, was erkannt wurde – du kannst es vor dem Prüfen ändern.</p>
+    <div class="actions"><button class="btn" data-act="hint" id="hintBtn"${inst.status!=='open'||inst.hint?' disabled':''}>Tipp</button><button class="btn primary" data-act="check" id="checkBtn"${inst.status!=='open'?' disabled':''}>Prüfen</button></div>
+    <div class="notice" id="notice" role="status">${inst.notice||''}</div></section>
+   <div id="hintBox" class="hintbox" style="margin-top:18px"${inst.hint?'':' hidden'}><b>Tipp:</b> ${view.hint}</div>
+   <div id="fbHost" aria-live="polite"></div></div>
+   <section class="scratch" aria-labelledby="scrH"><h2 id="scrH">Nebenrechnung <small>freie Fläche, wird nicht bewertet</small></h2><div id="padHost"></div></section></div>`;
+  paintMarks(inst);if(inst.status!=='open')renderResult(inst,true);
+  mountPad($('#padHost'),inst.iid);}
+function renderResult(inst,quiet){const view=getView(inst);const host=$('#fbHost');if(!host)return;
+  $('#checkBtn').disabled=true;$('#hintBtn').disabled=true;$$('input[data-f]').forEach(i=>i.readOnly=true);$$('.opt').forEach(b=>b.disabled=true);paintMarks(inst);
+  const cls=inst.status==='wrong'?'wrong':inst.indep?'right':'hinted';
+  const title=inst.status==='wrong'?'Noch nicht ganz – schau dir das an':inst.indep?'Richtig!':'Richtig – mit Tipp';
+  const showSol=inst.status==='wrong'||!inst.indep;
+  const next=inst.status==='wrong'||!inst.indep?'Ähnliche Aufgabe':state.mode==='review'?'Nächste Stolperstelle':'Nächste Aufgabe';
+  host.innerHTML=`<section class="fb ${cls}" style="margin-top:18px"><h3>${title}</h3>${inst.msgs.map(m=>`<p>${m}</p>`).join('')}
+   ${!inst.indep&&inst.status==='right'?'<p>Weil du den Tipp genutzt hast, kommt gleich eine ähnliche Aufgabe zum selbstständigen Lösen.</p>':''}
+   ${showSol?`<h2 style="margin-top:14px">So geht der ganze Weg</h2><ol class="sol">${view.solution.map(s=>`<li>${s}</li>`).join('')}</ol>`:''}
+   ${inst.stars?`<div class="evt stars">${STAR(22)} +${inst.stars} ${inst.stars===1?'Stern':'Sterne'}</div>`:''}
+   ${(inst.events||[]).map(e=>`<div class="evt">${e}</div>`).join('')}
+   <div class="actions"><button class="btn primary" data-act="next" id="nextBtn">${next}</button></div></section>`;
+  if(!quiet)host.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});}
+
+/* ================= Belohnungsseite ================= */
+const fmtDate=d=>new Date(d).toLocaleDateString('de-DE',{day:'numeric',month:'short'});
+function renderRewards(){const R=state.rewards;const app=$('#app');const sn=streakNow();
+  const goals=R.goals.map(g=>{const pct=Math.min(100,Math.round(R.stars/g.cost*100));const can=R.stars>=g.cost;
+    return`<li class="goal"><div class="gtop"><b>${esc(g.title)}</b><span class="gcost">${STAR(18)} ${g.cost}</span></div><div class="bar"><span style="width:${pct}%"></span></div>
+    <div class="gfoot"><span class="muted">${can?'Du hast genug Sterne!':`Noch ${g.cost-R.stars} ${g.cost-R.stars===1?'Stern':'Sterne'}`}</span><button class="btn${can?' primary':''}" data-act="redeem" data-id="${esc(g.id)}"${can?'':' disabled'}>Einlösen</button></div></li>`;}).join('');
+  app.innerHTML=`<section class="starhero"><div class="bigstar">${STAR(120)}<span>${R.stars}</span></div><div><h1>Deine Sterne</h1>
+    <p class="lead2">Insgesamt verdient: <b>${R.total}</b> · Tagesserie: <b>${sn} ${sn===1?'Tag':'Tage'}</b>${R.streak.best>sn?` (Rekord: ${R.streak.best})`:''}</p>
+    <ul class="earn"><li><b>+1</b> für jede selbstständig gelöste Aufgabe</li><li><b>+1</b> extra, wenn du eine Stolperstelle erledigst</li><li><b>+3</b> für das Tagesziel (5 am Tag)</li><li><b>+5</b> für jede neue Stufe</li></ul></div></section>
+   <section class="panel"><h2>Belohnungen</h2>${R.goals.length?`<ul class="goals">${goals}</ul><p class="muted small">Beim Einlösen gibt ein Elternteil die PIN ein.</p>`:'<p class="muted">Noch keine Belohnungen festgelegt. Frag deine Eltern – sie können im Elternbereich welche eintragen.</p>'}</section>
+   <section class="panel"><h2>Abzeichen <small>${Object.keys(R.badges).length} von ${BADGES.length}</small></h2><ul class="badges">${BADGES.map(b=>{const got=R.badges[b.id];return`<li class="badge${got?' got':''}"><span class="bico">${STAR(28)}</span><b>${b.t}</b><span>${b.d}</span>${got?`<span class="bdate">seit ${esc(got.split('-').reverse().join('.'))}</span>`:''}</li>`;}).join('')}</ul></section>
+   ${R.log.length?`<section class="panel"><h2>Zuletzt</h2><ul class="log">${R.log.slice(-8).reverse().map(l=>`<li><span>${esc(l.why)}</span><b class="${l.n<0?'neg':''}">${l.n>0?'+':''}${l.n}</b><span class="muted">${fmtDate(l.d)}</span></li>`).join('')}</ul></section>`:''}`;}
+async function redeem(id){const R=state.rewards;const g=R.goals.find(x=>x.id===id);if(!g||R.stars<g.cost)return;
+  if(!state.parent){toast('Es gibt noch keine Eltern-PIN. Bitte zuerst im Elternbereich festlegen.');return;}
+  const ok=await askPin(`„${esc(g.title)}“ einlösen`,`Das kostet ${g.cost} Sterne. Ein Elternteil bestätigt mit der PIN.`);if(!ok)return;
+  if(R.stars<g.cost)return;R.stars-=g.cost;R.log.push({d:Date.now(),n:-g.cost,why:'Eingelöst: '+g.title});R.redeemed.push({d:Date.now(),title:g.title,cost:g.cost});save();renderRewards();renderGoal();toast(`Eingelöst: ${esc(g.title)}. Viel Spaß!`);}
+function toast(msg){const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.innerHTML=msg;document.body.append(t);setTimeout(()=>t.remove(),3500);}
+
+/* ================= Eltern-PIN ================= */
+async function hashPin(pin,salt){const data=new TextEncoder().encode(salt+':'+pin);
+  try{if(crypto&&crypto.subtle){const h=await crypto.subtle.digest('SHA-256',data);return'S'+[...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('');}}catch(e){}
+  let h=2166136261;for(let r=0;r<2000;r++)for(const b of data){h^=b;h=Math.imul(h,16777619)>>>0;}return'F'+h.toString(16);}
+async function checkPin(pin){const P=state.parent;if(!P)return false;return(await hashPin(String(pin).trim(),P.salt))===P.hash;}
+function askPin(title,text){return new Promise(res=>{const m=document.createElement('div');m.className='modal';
+  m.innerHTML=`<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT"><h2 id="dlgT">${title}</h2><p>${text}</p><label class="pinlab">Eltern-PIN<input type="password" inputmode="numeric" autocomplete="off" id="pinIn"></label><p class="err" id="pinErr" role="alert"></p><div class="actions"><button class="btn" type="button" data-x="no">Abbrechen</button><button class="btn primary" type="button" data-x="ok">Bestätigen</button></div></div>`;
+  document.body.append(m);const inp=$('#pinIn',m);setTimeout(()=>inp.focus(),30);
+  const done=v=>{m.remove();res(v);};
+  const tryIt=async()=>{if(await checkPin(inp.value))done(true);else{$('#pinErr',m).textContent='Die PIN stimmt nicht.';inp.value='';inp.focus();}};
+  m.addEventListener('click',e=>{const x=e.target.closest('[data-x]');if(x)x.dataset.x==='ok'?tryIt():done(false);});
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();tryIt();}else if(e.key==='Escape')done(false);});});}
+
+/* ================= Elternbereich ================= */
+let parentOpen=false,resetArm=0,restoreArm=null;
+function renderParent(){const app=$('#app');
+  if(!state.parent){app.innerHTML=`<section class="panel narrow"><h1>Elternbereich</h1><p>Lege eine PIN fest (4 bis 8 Ziffern). Mit ihr verwaltest du Belohnungen, bestätigst das Einlösen und erreichst die Datensicherung.</p>
+    <div class="form"><label>Neue PIN<input type="password" inputmode="numeric" autocomplete="off" id="p1"></label><label>PIN wiederholen<input type="password" inputmode="numeric" autocomplete="off" id="p2"></label><button class="btn primary" data-act="pinSet">PIN festlegen</button></div><p class="err" id="pMsg" role="alert"></p></section>`;return;}
+  if(!parentOpen){app.innerHTML=`<section class="panel narrow"><h1>Elternbereich</h1><p>Bitte gib die Eltern-PIN ein.</p>
+    <div class="form"><label>PIN<input type="password" inputmode="numeric" autocomplete="off" id="pIn"></label><button class="btn primary" data-act="pinOpen">Öffnen</button></div><p class="err" id="pMsg" role="alert"></p>
+    <details class="forgot"><summary>PIN vergessen?</summary><p>Du kannst die PIN zurücksetzen. Dabei werden auch alle festgelegten Belohnungen gelöscht, damit niemand sie ohne dich ändern kann. Lernstand und Sterne bleiben erhalten.</p><button class="btn" data-act="pinReset">PIN zurücksetzen</button></details></section>`;
+    setTimeout(()=>{const i=$('#pIn');i&&i.focus();},30);return;}
+  const R=state.rewards;const open=openStumbles().length;
+  app.innerHTML=`<div class="phead"><h1>Elternbereich</h1><button class="btn" data-act="pinLock">Sperren</button></div>
+   <section class="panel"><h2>Belohnungen festlegen</h2>
+    ${R.goals.length?`<ul class="glist">${R.goals.map(g=>`<li><span><b>${esc(g.title)}</b></span><span class="gcost">${STAR(16)} ${g.cost}</span><button class="btn" data-act="goalDel" data-id="${esc(g.id)}">Löschen</button></li>`).join('')}</ul>`:'<p class="muted">Noch keine Belohnung eingetragen.</p>'}
+    <div class="form row2"><label>Belohnung<input type="text" id="gTitle" maxlength="60" placeholder="z. B. Kinoabend"></label><label>Sterne<input type="text" inputmode="numeric" id="gCost" maxlength="4" placeholder="z. B. 60"></label><button class="btn primary" data-act="goalAdd">Hinzufügen</button></div>
+    <p class="err" id="gMsg" role="alert"></p>
+    <p class="muted small">Richtwert: An einem Tag mit erreichtem Tagesziel kommen etwa 8 bis 10 Sterne zusammen (5 Aufgaben + 3 Bonus, dazu Stolperstellen und Stufen).</p></section>
+   <section class="panel"><h2>Lernstand</h2>
+    <p>Sterne: <b>${R.stars}</b> (insgesamt verdient ${R.total}) · selbstständig gelöst: <b>${R.indepTotal}</b> · offene Stolperstellen: <b>${open}</b> · Tagesserie: <b>${streakNow()}</b> (Rekord ${R.streak.best})</p>
+    <table class="stack"><thead><tr><th>Thema</th><th>Stufe</th><th>Fortschritt</th></tr></thead><tbody>${ALL_TOPICS.map(t=>{const T=state.topics[t.id];return`<tr><td>${SUBJECTS.length>1?esc(SUBJECT[t.subject].name)+': ':''}${t.name}</td><td>${T.level+1} · ${LEVELS[T.level]}</td><td>${T.level<2?`${T.streak} von 3 bis zur nächsten Stufe`:'höchste Stufe'}</td></tr>`;}).join('')}</tbody></table>
+    ${R.redeemed.length?`<h3>Eingelöst</h3><ul class="log">${R.redeemed.slice(-10).reverse().map(x=>`<li><span>${esc(x.title)}</span><b>${x.cost}</b><span class="muted">${fmtDate(x.d)}</span></li>`).join('')}</ul>`:''}</section>
+   <section class="panel"><h2>Datensicherung</h2>
+    <p>Der Sicherungscode enthält den kompletten Lernstand, Sterne, Belohnungen und die PIN. Leg ihn z. B. in deinen Notizen ab. Mit ihm stellst du alles auf diesem oder einem neuen iPad wieder her.</p>
+    <label class="check"><input type="checkbox" id="bkStrokes"> Nebenrechnungs-Notizen mitsichern (Code wird deutlich länger)</label>
+    <div class="actions"><button class="btn primary" data-act="bkCopy">Sicherung kopieren</button></div>
+    <p class="small" id="bkCopyMsg" role="status"></p><textarea id="bkOut" readonly hidden aria-label="Sicherungscode"></textarea>
+    <h3>Sicherung einspielen</h3><textarea id="bkIn" placeholder="Sicherungscode hier einfügen" aria-label="Sicherungscode einfügen"></textarea>
+    <div class="actions"><button class="btn" data-act="bkRestore" id="bkRestoreBtn">Sicherung prüfen</button></div><p class="small" id="bkMsg" role="status"></p></section>
+   <section class="panel"><h2>PIN ändern</h2><div class="form row2"><label>Neue PIN<input type="password" inputmode="numeric" autocomplete="off" id="p1"></label><label>Wiederholen<input type="password" inputmode="numeric" autocomplete="off" id="p2"></label><button class="btn" data-act="pinSet">PIN ändern</button></div><p class="err" id="pMsg" role="alert"></p></section>
+   <p class="legal">App-Version ${APP_VERSION} · Datenstand ${DATA_VERSION}. Updates übernehmen alle vorhandenen Daten; vor jeder Datenumstellung legt die App automatisch eine Kopie des alten Stands an.</p>`;}
+function fnv(str){let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}return h.toString(16);}
+function makeBackup(withStrokes){const s=JSON.parse(JSON.stringify(state));if(!withStrokes){s.strokes={};s.strokeOrder=[];}s.updateInfo=null;
+  const b64=btoa(unescape(encodeURIComponent(JSON.stringify({app:'wurzelwerk',made:Date.now(),appVersion:APP_VERSION,data:s}))));return'WURZELWERK-SICHERUNG:'+b64+':'+fnv(b64);}
+function readBackup(code){const m=String(code||'').replace(/\s+/g,'').match(/^WURZELWERK-SICHERUNG:([A-Za-z0-9+/=]+):([0-9a-f]+)$/);
+  if(!m)throw new Error('Das sieht nicht wie ein Wurzelwerk-Sicherungscode aus.');
+  if(fnv(m[1])!==m[2])throw new Error('Der Code ist unvollständig oder verändert. Bitte den ganzen Code kopieren.');
+  let o;try{o=JSON.parse(decodeURIComponent(escape(atob(m[1]))));}catch(e){throw new Error('Der Code lässt sich nicht lesen.');}
+  if(!o||o.app!=='wurzelwerk'||!o.data||!o.data.topics)throw new Error('Der Code enthält keinen Lernstand.');return o;}
+const pinMsg=t=>{const e=$('#pMsg');if(e)e.textContent=t;};
+const PARENT_ACTS={
+ async pinSet(){const a=$('#p1').value.trim(),b=$('#p2').value.trim();if(!/^\d{4,8}$/.test(a))return pinMsg('Die PIN muss aus 4 bis 8 Ziffern bestehen.');if(a!==b)return pinMsg('Die beiden Eingaben stimmen nicht überein.');
+   const salt=Array.from(crypto.getRandomValues(new Uint8Array(8)),x=>x.toString(16).padStart(2,'0')).join('');state.parent={salt,hash:await hashPin(a,salt)};parentOpen=true;save();renderParent();toast('PIN gespeichert.');},
+ async pinOpen(){if(await checkPin($('#pIn').value)){parentOpen=true;renderParent();}else{pinMsg('Die PIN stimmt nicht.');$('#pIn').value='';}},
+ pinLock(){parentOpen=false;renderParent();},
+ pinReset(b){if(Date.now()-resetArm>4000){resetArm=Date.now();b.textContent='Wirklich zurücksetzen?';return;}state.parent=null;state.rewards.goals=[];resetArm=0;parentOpen=false;save();renderParent();toast('PIN und Belohnungen wurden zurückgesetzt.');},
+ goalAdd(){if(!parentOpen)return;const t=$('#gTitle').value.trim(),c=Number(normS($('#gCost').value));const msg=$('#gMsg');
+   if(!t)return msg.textContent='Bitte eine Belohnung eintragen.';if(!Number.isInteger(c)||c<1||c>9999)return msg.textContent='Bitte eine ganze Zahl von 1 bis 9999 als Sterne eintragen.';
+   state.rewards.goals.push({id:'g'+(++state.seq),title:t,cost:c,created:Date.now()});save();renderParent();},
+ goalDel(b){if(!parentOpen)return;state.rewards.goals=state.rewards.goals.filter(g=>g.id!==b.dataset.id);save();renderParent();},
+ bkCopy(){if(!parentOpen)return;const code=makeBackup($('#bkStrokes').checked);const out=$('#bkOut'),msg=$('#bkCopyMsg');out.hidden=false;out.value=code;
+   const fallback=()=>{out.focus();out.select();msg.textContent='Der Code steht unten und ist markiert. Tippe darauf und wähle „Kopieren“.';};
+   try{navigator.clipboard.writeText(code).then(()=>{msg.textContent=`Sicherung kopiert (${Math.round(code.length/1024)} KB). Füge sie jetzt z. B. in deine Notizen ein.`;},fallback);}catch(e){fallback();}},
+ bkRestore(b){if(!parentOpen)return;const msg=$('#bkMsg');let o;try{o=readBackup($('#bkIn').value);}catch(e){msg.textContent=e.message;restoreArm=null;b.textContent='Sicherung prüfen';return;}
+   const d=o.data;const code=$('#bkIn').value.replace(/\s+/g,'');
+   if(restoreArm!==code){restoreArm=code;msg.innerHTML=`Gültige Sicherung vom ${esc(new Date(o.made).toLocaleString('de-DE'))}: ${(d.rewards&&d.rewards.stars)||0} Sterne, ${Object.values(d.topics).map(t=>t.level+1).join('/')} (Stufen je Thema). Tippe noch einmal, um den aktuellen Stand damit zu ersetzen.`;b.textContent='Jetzt ersetzen';return;}
+   try{localStorage.setItem(KEY+'-vor-wiederherstellung',JSON.stringify(state));}catch(e){}
+   const keepOpen=true;state=migrate(d);checkBadges(null);state.updateInfo=null;viewCache.clear();restoreArm=null;parentOpen=keepOpen;save();renderParent();renderGoal();toast('Sicherung eingespielt. Der Lernstand ist wiederhergestellt.');}};
+
+/* ================= Nebenrechnung (Apple Pencil) ================= */
+const PW=1000,PH=640;let padCleanup=null;
+function mountPad(host,iid){if(padCleanup)padCleanup();
+  host.innerHTML=`<div class="padbar"><button class="btn" id="undoBtn" type="button">Rückgängig</button><button class="btn" id="clearBtn" type="button">Blatt leeren</button><span class="hint">Nur der Stift schreibt. Finger und Handballen hinterlassen keine Striche.</span></div>
+   <div class="padwrap"><canvas id="pad" role="img" aria-label="Karierte Fläche für die Nebenrechnung"></canvas></div>`;
+  const cv=$('#pad',host),ctx=cv.getContext('2d');let scale=1,cur=null,active=null,backup=null,clearArm=0;
+  const list=()=>state.strokes[iid]||(state.strokes[iid]=[]);
+  const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  function size(){const w=cv.parentElement.clientWidth;if(!w)return;const h=w*PH/PW;cv.style.height=h+'px';const d=window.devicePixelRatio||1;cv.width=Math.round(w*d);cv.height=Math.round(h*d);scale=w/PW;ctx.setTransform(d*scale,0,0,d*scale,0,0);draw();}
+  function draw(){ctx.fillStyle=css('--padbg');ctx.fillRect(0,0,PW,PH);ctx.strokeStyle=css('--grid');ctx.lineWidth=1.2;ctx.beginPath();for(let x=25;x<PW;x+=25){ctx.moveTo(x,0);ctx.lineTo(x,PH);}for(let y=25;y<PH;y+=25){ctx.moveTo(0,y);ctx.lineTo(PW,y);}ctx.stroke();
+    for(const s of list())drawStroke(s);if(cur)drawStroke(cur);}
+  function drawStroke(s){ctx.strokeStyle=css('--pen');ctx.lineCap='round';ctx.lineJoin='round';
+    if(s.length===1){const[x,y,p]=s[0];ctx.fillStyle=ctx.strokeStyle;ctx.beginPath();ctx.arc(x,y,wid(p)/2,0,7);ctx.fill();return;}
+    for(let i=1;i<s.length;i++){const a=s[i-1],b=s[i];ctx.lineWidth=wid((a[2]+b[2])/2);ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();}}
+  const wid=p=>1.6+(p||.5)*3.2;
+  function pt(e){const r=cv.getBoundingClientRect();return[Math.round((e.clientX-r.left)/r.width*PW*10)/10,Math.round((e.clientY-r.top)/r.height*PH*10)/10,Math.round((e.pressure||.5)*100)/100];}
+  function down(e){if(e.pointerType==='touch')return;if(e.pointerType==='mouse'&&e.button!==0)return;if(active!==null)return;e.preventDefault();active=e.pointerId;try{cv.setPointerCapture(e.pointerId);}catch(_){}cur=[pt(e)];draw();}
+  function move(e){if(e.pointerId!==active)return;e.preventDefault();const evs=e.getCoalescedEvents?e.getCoalescedEvents():[];(evs.length?evs:[e]).forEach(ev=>cur.push(pt(ev)));
+    const n=cur.length;if(n>1){const a=cur[n-2],b=cur[n-1];ctx.strokeStyle=css('--pen');ctx.lineCap='round';ctx.lineWidth=wid(b[2]);ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();}}
+  function up(e){if(e.pointerId!==active)return;active=null;if(cur&&cur.length){list().push(cur);if(!state.strokeOrder.includes(iid))state.strokeOrder.push(iid);backup=null;}cur=null;draw();sync();save();}
+  function sync(){$('#undoBtn',host).disabled=!list().length&&!backup;}
+  const stopStylus=e=>{if([...e.touches].some(t=>t.touchType==='stylus'))e.preventDefault();};
+  cv.addEventListener('pointerdown',down);cv.addEventListener('pointermove',move);cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+  cv.addEventListener('touchstart',stopStylus,{passive:false});cv.addEventListener('touchmove',stopStylus,{passive:false});
+  $('#undoBtn',host).onclick=()=>{if(backup){state.strokes[iid]=backup;backup=null;}else list().pop();draw();sync();save();};
+  $('#clearBtn',host).onclick=e=>{const b=e.currentTarget;if(!list().length)return;if(Date.now()-clearArm>3000){clearArm=Date.now();b.textContent='Wirklich leeren?';setTimeout(()=>{b.textContent='Blatt leeren';},3000);return;}
+    backup=list().slice();state.strokes[iid]=[];clearArm=0;b.textContent='Blatt leeren';draw();sync();save();};
+  const ro=new ResizeObserver(size);ro.observe(cv.parentElement);const mq=matchMedia('(prefers-color-scheme: dark)');const onScheme=()=>draw();mq.addEventListener&&mq.addEventListener('change',onScheme);
+  size();sync();
+  padCleanup=()=>{ro.disconnect();mq.removeEventListener&&mq.removeEventListener('change',onScheme);};}
+
+/* ================= Steuerung ================= */
+function go(view){if(location.hash!=='#'+view)location.hash=view;else route();}
+function route(){const h=location.hash.slice(1);if(h!=='eltern')parentOpen=false;
+  if(h==='ueben'&&state.current){renderTask();}
+  else{if(padCleanup){padCleanup();padCleanup=null;}if(h==='belohnungen')renderRewards();else if(h==='eltern')renderParent();else renderHome();}
+  renderGoal();window.scrollTo({top:0});}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act],.opt');if(!b)return;
+  if(b.classList.contains('opt')){const inst=state.current;if(!inst||inst.status!=='open')return;const f=b.dataset.f,v=b.dataset.v;
+    if(b.dataset.multi==='1'){const a=new Set(inst.vals[f]||[]);a.has(v)?a.delete(v):a.add(v);inst.vals[f]=[...a];}else inst.vals[f]=v;
+    $$(`.opt[data-f="${f}"]`).forEach(o=>o.setAttribute('aria-pressed',b.dataset.multi==='1'?String((inst.vals[f]||[]).includes(o.dataset.v)):String(o.dataset.v===inst.vals[f])));
+    if(inst.marks[f]==='miss'){delete inst.marks[f];paintMarks(inst);}updateLines(inst);saveSoon();return;}
+  const a=b.dataset.act;
+  if(a==='topic')startTopic(b.dataset.topic);
+  else if(a==='review')startReview();
+  else if(a==='resume'){state.mode=state.lastMode||'topic';go('ueben');}
+  else if(a==='home')go('start');
+  else if(a==='check')evaluate();
+  else if(a==='hint'){const inst=state.current;if(!inst||inst.status!=='open')return;inst.hint=true;$('#hintBox').hidden=false;b.disabled=true;save();}
+  else if(a==='next'){const inst=state.current;if(!inst||inst.status==='open')return;nextTask();}
+  else if(a==='subject'){state.subject=b.dataset.subject;save();renderHome();}
+  else if(a==='dismissUpdate'){state.updateInfo=null;save();renderHome();}
+  else if(a==='redeem')redeem(b.dataset.id);
+  else if(PARENT_ACTS[a])PARENT_ACTS[a](b);});
+document.addEventListener('input',e=>{const el=e.target;if(!el.matches('input[data-f]'))return;const inst=state.current;if(!inst||inst.status!=='open')return;
+  inst.vals[el.dataset.f]=el.value;const f=fieldsOf(getView(inst)).find(x=>x.f===el.dataset.f)||{};const rec=$(`[data-rec="${el.dataset.f}"]`);if(rec)rec.textContent=recText(f,el.value);
+  if(inst.marks[el.dataset.f]==='miss'){delete inst.marks[el.dataset.f];paintMarks(inst);}saveSoon();});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input[data-f]')){e.preventDefault();evaluate();}});
+window.addEventListener('hashchange',route);
+window.addEventListener('pagehide',()=>{if(saveTimer)save();});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(saveTimer)save();}else renderGoal();});
+let lastDay=today();setInterval(()=>{if(today()!==lastDay){lastDay=today();renderGoal();if(location.hash!=='#ueben')renderHome();}},30000);
+showStore();
+if(!location.hash)history.replaceState(null,'','#start');
+route();
+/* Schnittstelle für automatisierte Tests */
+window.__WW={get state(){return state;},SK,PLAN,today,save,parseNum,parseMono,makeBackup,readBackup,APP_VERSION,
+  force(topic,skill,params,kind='regular'){state.mode='topic';state.lastMode='topic';state.topic=topic;state.current=newInst(topic,state.topics[topic].level,skill,params,kind);save();go('ueben');renderTask();}};
+}
+</script>
+<script>
+/* Offline-Betrieb und Updates (Service Worker). Lernstand liegt im Gerätespeicher und wird von Updates nicht angetastet. */
+(function(){
+  if(navigator.storage&&navigator.storage.persist){navigator.storage.persist().catch(function(){});}
+  if(!('serviceWorker' in navigator))return;
+  var wantReload=false;
+  navigator.serviceWorker.addEventListener('controllerchange',function(){if(wantReload){wantReload=false;location.reload();}});
+  function offer(w){if(document.querySelector('.swbar'))return;var bar=document.createElement('div');bar.className='swbar';bar.setAttribute('role','status');
+    bar.innerHTML='<span>Neue Version verfügbar. Dein Lernstand bleibt erhalten.</span><button type="button">Jetzt aktualisieren</button>';
+    bar.querySelector('button').onclick=function(){wantReload=true;try{window.dispatchEvent(new Event('pagehide'));}catch(e){}w.postMessage('skipWaiting');bar.querySelector('span').textContent='Wird aktualisiert …';};
+    document.body.appendChild(bar);}
+  window.addEventListener('load',function(){
+    navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(reg){
+      if(reg.waiting&&navigator.serviceWorker.controller)offer(reg.waiting);
+      reg.addEventListener('updatefound',function(){var w=reg.installing;if(!w)return;w.addEventListener('statechange',function(){if(w.state==='installed'&&navigator.serviceWorker.controller)offer(w);});});
+      var check=function(){reg.update().catch(function(){});};
+      document.addEventListener('visibilitychange',function(){if(!document.hidden)check();});
+      setInterval(check,30*60*1000);
+    }).catch(function(){});
+  });
+})();
+</script>
+</body>
+</html>
